@@ -1,0 +1,1177 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "name": "ACE-Step 1.5",
+      "sources": [
+        {
+          "repo": "ACE-Step/Ace-Step1.5",
+          "commit": "19671f406d603126926c1b7e2adc169acbcade22",
+          "url": "https://huggingface.co/ACE-Step/Ace-Step1.5",
+          "gated": false,
+          "size_bytes": 10092102593,
+          "inventory_sha256": "30aa73877b64bcfcd43cd72e1b92df1edb188798a5cd72adc714c145e7aa310c"
+        }
+      ]
+    },
+    {
+      "name": "ACE-Step 1.5 SFT",
+      "sources": [
+        {
+          "repo": "ACE-Step/acestep-v15-sft",
+          "commit": "c410d249e71ea9385a7b586865e65b1473e1098d",
+          "url": "https://huggingface.co/ACE-Step/acestep-v15-sft",
+          "gated": false,
+          "size_bytes": 4791792772,
+          "inventory_sha256": "762bea71baebb31cb97d493a515b0b7872561e42f1c15926ca104fec2414b310"
+        }
+      ]
+    },
+    {
+      "name": "Agnes 2.5 Pro Theta",
+      "sources": [
+        {
+          "repo": "Agnes-AI/Agnes-2.5-Pro-Theta",
+          "commit": "6c06a374dd7f0b0ce254544aebadcf0a4f992b7c",
+          "url": "https://huggingface.co/Agnes-AI/Agnes-2.5-Pro-Theta",
+          "gated": false,
+          "size_bytes": 375536906787,
+          "inventory_sha256": "21b908b718b1d255effadba14875f2d7b344050d408735fa93988e593ea4b4bc"
+        }
+      ]
+    },
+    {
+      "name": "Arete 27B",
+      "sources": [
+        {
+          "repo": "NousResearch/Arete-27B",
+          "commit": "108f0afbdcfaa1ceeda4a635004304dfff6d4da2",
+          "url": "https://huggingface.co/NousResearch/Arete-27B",
+          "gated": false,
+          "size_bytes": 54743825646,
+          "inventory_sha256": "90395cdf5d6525edfcc436dc537b252c45733a7d3da0ce0b3dcb0e8b7f71b70a"
+        }
+      ]
+    },
+    {
+      "name": "Audio Spectrogram Transformer (AudioSet 10-10-0.4593)",
+      "sources": [
+        {
+          "repo": "MIT/ast-finetuned-audioset-10-10-0.4593",
+          "commit": "f826b80d28226b62986cc218e5cec390b1096902",
+          "url": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593",
+          "files": [
+            "config.json",
+            "model.safetensors",
+            "preprocessor_config.json"
+          ],
+          "gated": false,
+          "size_bytes": 346432008,
+          "inventory_sha256": "d7125427b1a1e1586780d43794514cffaa16342f0ee4389a1042697e00afbc06"
+        }
+      ]
+    },
+    {
+      "name": "Aurora2 400M A20M",
+      "sources": [
+        {
+          "repo": "AuroraAI-Research/Aurora2-400M-A20M",
+          "commit": "f2e561d38b0c0c35e910c8a519f553b2831ffad4",
+          "url": "https://huggingface.co/AuroraAI-Research/Aurora2-400M-A20M",
+          "gated": false,
+          "size_bytes": 3200300891,
+          "inventory_sha256": "56e05b3d78821d1c319fd0e426b4e2eafd8965497fccb9244862ab78529bb6b0"
+        }
+      ]
+    },
+    {
+      "name": "BGE-M3",
+      "sources": [
+        {
+          "repo": "BAAI/bge-m3",
+          "commit": "5617a9f61b028005a4858fdac845db406aefb181",
+          "url": "https://huggingface.co/BAAI/bge-m3",
+          "gated": false,
+          "size_bytes": 4587317404,
+          "inventory_sha256": "1915bd1e9f3077bee1ef5da9c060aaa4557dd22cfb06bff5a4c84ebbb48b47b7"
+        }
+      ]
+    },
+    {
+      "name": "Bonsai Image Binary 4B GemLite 1-bit",
+      "sources": [
+        {
+          "repo": "prism-ml/bonsai-image-binary-4B-gemlite-1bit",
+          "commit": "121529b06562ff8c5b75aa34c54c371d2655929b",
+          "url": "https://huggingface.co/prism-ml/bonsai-image-binary-4B-gemlite-1bit",
+          "gated": false,
+          "size_bytes": 4087247163,
+          "inventory_sha256": "5fc0a83dac589cb7a3206c536e2527cd24224a43e52e1f2d1123417ca0dec25a"
+        }
+      ]
+    },
+    {
+      "name": "DaisyRose 27B",
+      "sources": [
+        {
+          "repo": "RadixArk/DaisyRose-27B",
+          "commit": "64a4ec665091bb0c1931babce4e97e686eef3c5c",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+          "gated": false,
+          "size_bytes": 55586309547,
+          "inventory_sha256": "5db6cc01ab60ec2ce1123c3c55545a2377b4d12ec1c9d3e7e990b19018997d92"
+        }
+      ]
+    },
+    {
+      "name": "DeepSeek V4 Pro Qwen3.5 9B Uncensored Heretic",
+      "sources": [
+        {
+          "repo": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+          "commit": "fbccdc6adf70a1981e8f40e91a8370e428e4f998",
+          "url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+          "gated": false,
+          "size_bytes": 19331656364,
+          "inventory_sha256": "0ac4d1a7c98370c9a0dd5169620dba08a21ee20fbf30fd529806f30f8b7d4b5d"
+        }
+      ]
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1017",
+      "sources": [
+        {
+          "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "commit": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "gated": false,
+          "size_bytes": 510311062017,
+          "inventory_sha256": "9fb68e7c0864771e88b2f63bc8e45bd59499d951c4b3e8181cc33fc6e3e567cd"
+        }
+      ]
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1017 Uncensored",
+      "sources": [
+        {
+          "repo": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+          "commit": "bec0742e10fec66d20436a78ffa22a193ec9021c",
+          "url": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+          "gated": false,
+          "size_bytes": 510311046231,
+          "inventory_sha256": "5062d4c82802871ea792e97a3b1d82476723aae222ac2e27010ab5cf4a3ac7ad"
+        }
+      ]
+    },
+    {
+      "name": "English Accent Classifier",
+      "sources": [
+        {
+          "repo": "MilesPurvis/english-accent-classifier",
+          "commit": "9e7824c8960837662fb44c4a441ffd5cbe72efd6",
+          "url": "https://huggingface.co/MilesPurvis/english-accent-classifier",
+          "files": [
+            "config.json",
+            "model.safetensors",
+            "preprocessor_config.json"
+          ],
+          "gated": false,
+          "size_bytes": 378309029,
+          "inventory_sha256": "41d62fd5aed2bf55be0e98ae2bc652f1fbeb226a41d03d0e21064a4323cff9d5"
+        }
+      ]
+    },
+    {
+      "name": "FLUX.1 Dev",
+      "sources": [
+        {
+          "repo": "black-forest-labs/FLUX.1-dev",
+          "commit": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+          "gated": "auto",
+          "size_bytes": 57885946986,
+          "inventory_sha256": "d6b3fe8d65cae75d334609a0b2bdadcca28e3e72bcee670c1f603fee944ca749"
+        }
+      ]
+    },
+    {
+      "name": "FLUX.2 Klein 4B (ComfyUI)",
+      "sources": [
+        {
+          "repo": "Comfy-Org/Flux-2-Klein-4B",
+          "commit": "5f526678002e43af5551dadb73ce2e8c91b43afe",
+          "url": "https://huggingface.co/Comfy-Org/Flux-2-Klein-4B",
+          "gated": false,
+          "size_bytes": 27731621081,
+          "inventory_sha256": "093fd3d82697bf856ba01f8d7b886cdf20b31e1dd7f97500726a99b5e0c8ea94"
+        }
+      ]
+    },
+    {
+      "name": "FLUX.2 Klein 4B Uncensored Text Encoder",
+      "sources": [
+        {
+          "repo": "ponpoke/flux2-klein-4b-uncensored-text-encoder",
+          "commit": "633217e588e4c0bc76619052e05d3ce0e057cd83",
+          "url": "https://huggingface.co/ponpoke/flux2-klein-4b-uncensored-text-encoder",
+          "gated": "auto",
+          "size_bytes": 26191661089,
+          "inventory_sha256": "06adbeccffa356659d933cb6b686b8ff67eae4d70b58733098a451626e8e0bd5"
+        }
+      ]
+    },
+    {
+      "name": "Gemma 4 31B IT",
+      "sources": [
+        {
+          "repo": "google/gemma-4-31B-it",
+          "commit": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+          "url": "https://huggingface.co/google/gemma-4-31B-it",
+          "gated": false,
+          "size_bytes": 62578686256,
+          "inventory_sha256": "c1664d570e01900d333cab61f3bc95da8352505adf6fe2d3d92dbb78b5d9806a"
+        }
+      ]
+    },
+    {
+      "name": "GLM-5.1 Abliterated",
+      "sources": [
+        {
+          "repo": "helixdouble/GLM-5.1-Abliterated",
+          "commit": "21250206d5d2c10d8cb5f0ce86ce8ef0cd03663c",
+          "url": "https://huggingface.co/helixdouble/GLM-5.1-Abliterated",
+          "gated": false,
+          "size_bytes": 756209323396,
+          "inventory_sha256": "4b1dc8a2964b9853bb6949d21e6483456acd69194adeecfc228691b69ac9b10c"
+        }
+      ]
+    },
+    {
+      "name": "GLM-5.3",
+      "sources": [
+        {
+          "repo": "zai-org/GLM-5.3",
+          "commit": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+          "url": "https://huggingface.co/zai-org/GLM-5.3",
+          "gated": false,
+          "size_bytes": 755663689302,
+          "inventory_sha256": "06fb96ebd0c2a5196139422dfaa5ed41d1d275cafe0fe521b71cd8ea91dcb7c1"
+        }
+      ]
+    },
+    {
+      "name": "GLM-5.3 Flash",
+      "sources": [
+        {
+          "repo": "zai-org/GLM-5.3-Flash",
+          "commit": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+          "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+          "gated": false,
+          "size_bytes": 328366173639,
+          "inventory_sha256": "d0666ef7dd531fac63fac22d6af0af5c019bcc585269c7783ee503d41ab67bae"
+        }
+      ]
+    },
+    {
+      "name": "gpt-oss-120b",
+      "sources": [
+        {
+          "repo": "openai/gpt-oss-120b",
+          "commit": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+          "url": "https://huggingface.co/openai/gpt-oss-120b",
+          "gated": false,
+          "size_bytes": 195764040609,
+          "inventory_sha256": "e1022d782b2d8b90fc12ea4ff23d6d1a96230e909a7ef6a3ec3a992f52e15b6d"
+        }
+      ]
+    },
+    {
+      "name": "Hermes 4.3 36B",
+      "sources": [
+        {
+          "repo": "NousResearch/Hermes-4.3-36B",
+          "commit": "3899db2b6c4b35f16bde3b570bb7dd2775d56161",
+          "url": "https://huggingface.co/NousResearch/Hermes-4.3-36B",
+          "gated": false,
+          "size_bytes": 72314281631,
+          "inventory_sha256": "1db370128117c6c3672eeb32f34d4b15e73ac04b7dac68d49733de535a4ee179"
+        }
+      ]
+    },
+    {
+      "name": "Huihui Gemma 4 12B IT Abliterated",
+      "sources": [
+        {
+          "repo": "huihui-ai/Huihui-gemma-4-12B-it-abliterated",
+          "commit": "060ea173c4d1e30b636819f5281e7791b6e9be2f",
+          "url": "https://huggingface.co/huihui-ai/Huihui-gemma-4-12B-it-abliterated",
+          "gated": false,
+          "size_bytes": 23951749027,
+          "inventory_sha256": "d8efe85aee367a7c98425ad99d034fdb3708620ef67a7d075bd4c152576b8640"
+        }
+      ]
+    },
+    {
+      "name": "Huihui Gemma 4 26B A4B IT Abliterated",
+      "sources": [
+        {
+          "repo": "huihui-ai/Huihui-gemma-4-26B-A4B-it-abliterated",
+          "commit": "bfa658000df7d734e0946595ab832abb7e34b1be",
+          "url": "https://huggingface.co/huihui-ai/Huihui-gemma-4-26B-A4B-it-abliterated",
+          "gated": false,
+          "size_bytes": 51644306820,
+          "inventory_sha256": "a3e90e939d73f523c448cf6181eacaaa5210c991cdfe253cc070c722dcefe023"
+        }
+      ]
+    },
+    {
+      "name": "Huihui Mistral Small 3.2 24B Instruct 2506 Abliterated",
+      "sources": [
+        {
+          "repo": "huihui-ai/Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated",
+          "commit": "7526a40541895942da4ad7b61611443b94f7c842",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated",
+          "gated": false,
+          "size_bytes": 48042522689,
+          "inventory_sha256": "cf13d9b1637cc07df22a7193ff02cf6cc5a5bf0fca2174c55c66daf5488696b0"
+        }
+      ]
+    },
+    {
+      "name": "Huihui Qwen3.8 27B Abliterated",
+      "sources": [
+        {
+          "repo": "huihui-ai/Huihui-Qwen3.8-27B-abliterated",
+          "commit": "739e3c5b89849f6c238ce1e5b70008612ae42cdd",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated",
+          "gated": false,
+          "size_bytes": 55586059962,
+          "inventory_sha256": "3611bb5c01e9647e7187493e30c2eb72d094898126cde129d90b804cdf515e1e"
+        }
+      ]
+    },
+    {
+      "name": "Hy4 Flash",
+      "sources": [
+        {
+          "repo": "tencent/Hy4-flash",
+          "commit": "b2498eba6a1a3f9bbcab4190bc1313a3c7010c2f",
+          "url": "https://huggingface.co/tencent/Hy4-flash",
+          "gated": false,
+          "size_bytes": 440533677818,
+          "inventory_sha256": "4dba7869449c63ac87cfd5ea70e0f648fa5bc9d849b0c602f42bf1277bc31efb"
+        }
+      ]
+    },
+    {
+      "name": "Inkling 2 Mini NVFP4",
+      "sources": [
+        {
+          "repo": "ggml-org/Inkling-2-Mini-GGUF",
+          "commit": "0bdc580634ceac4c4d921f452777bf44228de9af",
+          "url": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF",
+          "files": [
+            "README.md",
+            "Inkling-2-Mini-NVFP4.gguf",
+            "mmproj-Inkling-2-Mini-Q8_0.gguf"
+          ],
+          "gated": false,
+          "size_bytes": 17973876497,
+          "inventory_sha256": "4927113a600707e99cacd86b00b8d3ff34350cc0a3c82b62b5962b455bef0b2a"
+        }
+      ]
+    },
+    {
+      "name": "Inkling 2 Small",
+      "sources": [
+        {
+          "repo": "thinkingmachines/Inkling-2-Small",
+          "commit": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+          "gated": false,
+          "size_bytes": 393510050371,
+          "inventory_sha256": "87ccee4bd1892ae82c445ce4f38c5bc35f4b11697f104253ef884698a871c293"
+        }
+      ]
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "sources": [
+        {
+          "repo": "moonshotai/Kimi-K3.1-Pro",
+          "commit": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+          "gated": false,
+          "size_bytes": 1561355966953,
+          "inventory_sha256": "6ccb3b1159082ae2e25c94371a56f6671c32a457911be1a7bcc43e4296b8520f"
+        }
+      ]
+    },
+    {
+      "name": "Lazarus 30B",
+      "sources": [
+        {
+          "repo": "CalderaAI/30B-Lazarus",
+          "commit": "02584a8107cfd674af2221b65b36a9d574efbb21",
+          "url": "https://huggingface.co/CalderaAI/30B-Lazarus",
+          "gated": false,
+          "size_bytes": 130116688396,
+          "inventory_sha256": "baa6246ff06489a634e54273ac93af8d720215f4362380193e1c66934b487adb"
+        }
+      ]
+    },
+    {
+      "name": "LFM3 1.7B",
+      "sources": [
+        {
+          "repo": "LiquidAI/LFM3-1.7B",
+          "commit": "1da06bec6a819da10b54c67e5c90972b46d81871",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "gated": false,
+          "size_bytes": 3476072711,
+          "inventory_sha256": "4af6c5d59b0c1fba70d15a9c66c7fdf5bd52337c4bd5ed9f28e9e8846b44a3b7"
+        }
+      ]
+    },
+    {
+      "name": "Llama 3 8B Lexi Uncensored",
+      "sources": [
+        {
+          "repo": "Orenguteng/Llama-3-8B-Lexi-Uncensored",
+          "commit": "ff95e3bfcd6142759ce82099b58bc7a789ac241b",
+          "url": "https://huggingface.co/Orenguteng/Llama-3-8B-Lexi-Uncensored",
+          "gated": false,
+          "size_bytes": 17680330744,
+          "inventory_sha256": "fb5ec4066454d565a7fa24e1b5e76763cd864f4864168cdfe788154291963c76"
+        }
+      ]
+    },
+    {
+      "name": "Marin Mochi 535B A23B",
+      "sources": [
+        {
+          "repo": "open-athena/Marin-Mochi-535B-A23B",
+          "commit": "f683d02a689b6545a093442667f13020000dc030",
+          "url": "https://huggingface.co/open-athena/Marin-Mochi-535B-A23B",
+          "gated": false,
+          "size_bytes": 1070987091050,
+          "inventory_sha256": "7dc115380c5fd54c2c86af06919a8e0378eb7a29ef05b9afce62b435e0a943e6"
+        }
+      ]
+    },
+    {
+      "name": "Mellum 2.1 12B A2.5B Thinking Q4_K_M",
+      "sources": [
+        {
+          "repo": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+          "commit": "30a44ec68ebfa143dd87da9f27d6e506ab72b345",
+          "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+          "files": [
+            "README.md",
+            "Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf"
+          ],
+          "gated": false,
+          "size_bytes": 8071303315,
+          "inventory_sha256": "3ec9467ff3c3a8a43c23b93846fb7bc67a3212e4cc6993d332ea50f33981b704"
+        }
+      ]
+    },
+    {
+      "name": "MiMo V2.6 Flash RL",
+      "sources": [
+        {
+          "repo": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+          "commit": "f657ba2f7d24c9adc5730675baaa2d34de878a49",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+          "gated": false,
+          "size_bytes": 177767646145,
+          "inventory_sha256": "3f95bafc3d2788484d9560df02ec9aa2c306ca16bed98b09f664b825b36dc65e"
+        }
+      ]
+    },
+    {
+      "name": "MiniCPM5 2B",
+      "sources": [
+        {
+          "repo": "openbmb/MiniCPM5-2B",
+          "commit": "42433e90dad95123ab87729fd7011e7110629556",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+          "gated": false,
+          "size_bytes": 5043807977,
+          "inventory_sha256": "3ba53d62c2998ac667944e9cf5900c359b75b9b025bbb3003974954d7707a053"
+        }
+      ]
+    },
+    {
+      "name": "MiniMax M3.1 Flash",
+      "sources": [
+        {
+          "repo": "MiniMaxAI/MiniMax-M3.1-Flash",
+          "commit": "ce7f4df87d2e05262f5775f373dac4772f134041",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+          "gated": false,
+          "size_bytes": 252446158739,
+          "inventory_sha256": "e3d30156a0ae9b325d9579ecc1703f17a3781defba280f6a33bab37442a10a0d"
+        }
+      ]
+    },
+    {
+      "name": "Mistral Small 4 119B 2603",
+      "sources": [
+        {
+          "repo": "mistralai/Mistral-Small-4-119B-2603",
+          "commit": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+          "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+          "gated": false,
+          "size_bytes": 241889510745,
+          "inventory_sha256": "ec75d14545142e62589a53746e3c442bb8c1031fe805fc63cc48f057ce5542da"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA Nemotron 3.5 Super VL 120B A12B BF16",
+      "sources": [
+        {
+          "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+          "commit": "fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+          "gated": false,
+          "size_bytes": 248937282385,
+          "inventory_sha256": "db1165ca26cd32a905b6815092568fc8b22999b8e57f7cc9f8b6bc4e1af4a664"
+        }
+      ]
+    },
+    {
+      "name": "OmniVoice",
+      "sources": [
+        {
+          "repo": "k2-fsa/OmniVoice",
+          "commit": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+          "url": "https://huggingface.co/k2-fsa/OmniVoice",
+          "gated": false,
+          "size_bytes": 3267470260,
+          "inventory_sha256": "43be82e9a3866c6a8b42ffcb95bfa47e7bc514ff9af38a3880ca89dfb3703449"
+        }
+      ]
+    },
+    {
+      "name": "OpenAssistant Llama 2 Orca 13B 8K 3319",
+      "sources": [
+        {
+          "repo": "OpenAssistant/llama2-13b-orca-8k-3319",
+          "commit": "b02bf240968a60674d9e1afc73f83868ae52fee0",
+          "url": "https://huggingface.co/OpenAssistant/llama2-13b-orca-8k-3319",
+          "gated": false,
+          "size_bytes": 26036075569,
+          "inventory_sha256": "c114428c2e8d92b3272b79ba91a4d852e7db06299e3b2d3936daefee8d1adc52"
+        }
+      ]
+    },
+    {
+      "name": "Ouroboros 13B",
+      "sources": [
+        {
+          "repo": "CalderaAI/13B-Ouroboros",
+          "commit": "da2029dda12e6cefc4f59ab1f318d21ca92dd191",
+          "url": "https://huggingface.co/CalderaAI/13B-Ouroboros",
+          "gated": false,
+          "size_bytes": 52064228704,
+          "inventory_sha256": "14508fa86eb80e6c9394fd299f7415044fdfd8638398c4ffe364772992d6f555"
+        }
+      ]
+    },
+    {
+      "name": "PaddleOCR-VL 1.6",
+      "sources": [
+        {
+          "repo": "PaddlePaddle/PaddleOCR-VL-1.6",
+          "commit": "132c45f52c0a26ed5a6b2f6bd8e3985794cc27dd",
+          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
+          "gated": false,
+          "size_bytes": 1930469491,
+          "inventory_sha256": "b3ddf52d663c85b67d46f0dc864e40b592971c6e6a4053b093618a3e93593304"
+        }
+      ]
+    },
+    {
+      "name": "Pixel Art XL LoRA",
+      "sources": [
+        {
+          "repo": "nerijs/pixel-art-xl",
+          "commit": "8bf4a4d9ea283e00a51fafda8e0539f8248ea037",
+          "url": "https://huggingface.co/nerijs/pixel-art-xl",
+          "gated": false,
+          "size_bytes": 170546601,
+          "inventory_sha256": "434c5e96407e1ff871628dcb27ba1c66d6285dbabf9f30e7fdeea47264be080f"
+        }
+      ]
+    },
+    {
+      "name": "PP-DocLayoutV3",
+      "sources": [
+        {
+          "repo": "PaddlePaddle/PP-DocLayoutV3",
+          "commit": "241f8bdfc77a7c7bee915a5057aaee58c235a8d3",
+          "url": "https://huggingface.co/PaddlePaddle/PP-DocLayoutV3",
+          "gated": false,
+          "size_bytes": 132018611,
+          "inventory_sha256": "27872c697c23d274b5845f4be2cf13ae6afa7ab2921828afd278ba8b7c1b630d"
+        }
+      ]
+    },
+    {
+      "name": "Quark 150M 128K Zero",
+      "sources": [
+        {
+          "repo": "empero-ai/Quark-150M-128K-Zero",
+          "commit": "7c1599b0764fb9a8ee0eb3b9396e1f07f1e1b144",
+          "url": "https://huggingface.co/empero-ai/Quark-150M-128K-Zero",
+          "gated": false,
+          "size_bytes": 663396617,
+          "inventory_sha256": "b18bb9cfca7cf8ddbd2224f7c3a9a03c3cbab44cd238e8ad866cb3a7abb803b9"
+        }
+      ]
+    },
+    {
+      "name": "Qwen-Image 2.1 Q4_K_M",
+      "sources": [
+        {
+          "repo": "chfm/Qwen-Image-2.1-GGUF",
+          "commit": "fc008ac98b20f38b7cd338b2506aab2fdc03dfd1",
+          "url": "https://huggingface.co/chfm/Qwen-Image-2.1-GGUF",
+          "files": [
+            "README.md",
+            "qwen_image_2.1_Q4_K_M.gguf",
+            "Qwen_Image_2.1_GGUF_Text2Image.json",
+            "Qwen_Image_2.1_GGUF_Image2Image_Edit.json"
+          ],
+          "gated": false,
+          "size_bytes": 4189421724,
+          "inventory_sha256": "d66eb1153a8718add742183c81dd5d08d5ce2070736dc22c9da08c1c3db1c347"
+        },
+        {
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "commit": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+          "files": [
+            "README.md",
+            "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+            "vae/qwen_image_2.1_vae_bf16.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 10026315595,
+          "inventory_sha256": "f7db2bb4218df00178c6ba7ffbf94a3ddfcfcd5701362d163e7813ca5da84d83"
+        },
+        {
+          "repo": "Qwen/Qwen-Image-2.1",
+          "commit": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+          "files": [
+            "LICENSE",
+            "README.md"
+          ],
+          "gated": false,
+          "size_bytes": 13538,
+          "inventory_sha256": "c7f5f077c2601afc164a8e63174ebceabd53d1cb9a326032d8d811f7b05cffd0"
+        }
+      ],
+      "note": "Includes the quantized image model, generation and editing workflows, text encoder, VAE and publisher licence."
+    },
+    {
+      "name": "Qwen2 Audio 7B Instruct",
+      "sources": [
+        {
+          "repo": "Qwen/Qwen2-Audio-7B-Instruct",
+          "commit": "0a095220c30b7b31434169c3086508ef3ea5bf0a",
+          "url": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct",
+          "files": [
+            ".gitattributes",
+            "README.md",
+            "config.json",
+            "generation_config.json",
+            "merges.txt",
+            "model-00001-of-00005.safetensors",
+            "model-00002-of-00005.safetensors",
+            "model-00003-of-00005.safetensors",
+            "model-00004-of-00005.safetensors",
+            "model-00005-of-00005.safetensors",
+            "model.safetensors.index.json",
+            "preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "gated": false,
+          "size_bytes": 16806502013,
+          "inventory_sha256": "648a1109cfaa07e6d7ee19dddd7d912f4471b6cb7ee6dacf3b6d306f0a643a59"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3 Coder 30B A3B Instruct GGUF",
+      "sources": [
+        {
+          "repo": "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+          "commit": "1f4ceb1041258b3fbfe59e1175d1321c6b41863b",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+          "gated": false,
+          "size_bytes": 90803854552,
+          "inventory_sha256": "935f3b0f942688d8906d300406f125e9da29b3d3d9b19f32f9c0d6f5d13e278e"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3 Coder Next",
+      "sources": [
+        {
+          "repo": "Qwen/Qwen3-Coder-Next",
+          "commit": "a7fbcb5c0e12d62a448eaa0e260346bf5dcc0feb",
+          "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+          "gated": false,
+          "size_bytes": 159376351965,
+          "inventory_sha256": "6301fcf5547e6e4deb36682ecc1358f7f69762e4915b940aa5974fb1f2c155e1"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3 TTS 12Hz 1.7B VoiceDesign",
+      "sources": [
+        {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "commit": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "files": [
+            ".gitattributes",
+            "README.md",
+            "config.json",
+            "generation_config.json",
+            "merges.txt",
+            "model.safetensors",
+            "preprocessor_config.json",
+            "speech_tokenizer/config.json",
+            "speech_tokenizer/configuration.json",
+            "speech_tokenizer/model.safetensors",
+            "speech_tokenizer/preprocessor_config.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "gated": false,
+          "size_bytes": 4520163832,
+          "inventory_sha256": "c1d706bbd64c27b8ee556a5ea51768e8c83fcda53e37cf0a5959e04a052fb887"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.5 4B Draft for Qwen3.8 27B",
+      "sources": [
+        {
+          "repo": "nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft",
+          "commit": "bc5ad93d03d96a9c1ef49748e00ec5130a7080de",
+          "url": "https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft",
+          "gated": false,
+          "size_bytes": 8431580958,
+          "inventory_sha256": "285e69b5f9beffcdb38e2a340ccb16fac1116d19d3dd4bafcf9a552f97212f53"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.6 35B A3B Uncensored Heretic",
+      "sources": [
+        {
+          "repo": "llmfan46/Qwen3.6-35B-A3B-uncensored-heretic",
+          "commit": "ba8ee476a01e84ae745295910bf2420a90642f61",
+          "url": "https://huggingface.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic",
+          "gated": false,
+          "size_bytes": 70234685941,
+          "inventory_sha256": "1bc895509287312afa9219b9d81d2ee32dc8e8e226dbf48c4f9a90b892bf43f9"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.8 2.4T A95B",
+      "sources": [
+        {
+          "repo": "Qwen/Qwen3.8-2.4T-A95B",
+          "commit": "4f885e51d6bbfee5866446d56d3f96f336c39723",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+          "gated": false,
+          "size_bytes": 4892388734849,
+          "inventory_sha256": "c0d92d2fd6ead6af2031b64d4f7d8b42ba421e28c557d978f81ef81111c32728"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.8 27B",
+      "sources": [
+        {
+          "repo": "Qwen/Qwen3.8-27B",
+          "commit": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "gated": false,
+          "size_bytes": 55586107015,
+          "inventory_sha256": "b59151c7d08a2517d3a47b4186464021134d5172b15d02e2faf6880a97108b06"
+        }
+      ],
+      "links": [
+        "https://ollama.com/library/qwen3.8:27b-q4_K_M"
+      ],
+      "note": "Ollama also distributes a separate Q4_K_M build with a projector."
+    },
+    {
+      "name": "Qwen3.8 27B OBLITERATED",
+      "sources": [
+        {
+          "repo": "OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+          "commit": "a58c3b53b3ce71551eafde2ed5ec8df48e0f4ff8",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+          "gated": false,
+          "size_bytes": 239690421475,
+          "inventory_sha256": "b20e417fc0536e609bd2a8c0673677a709364065ab52fa8a58659c449c27221f"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.8 Flash Next",
+      "sources": [
+        {
+          "repo": "Qwen/Qwen3.8-Flash-Next",
+          "commit": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+          "gated": false,
+          "size_bytes": 360023343554,
+          "inventory_sha256": "c0eaf7032fad1aaf636131bb2fceaa6b1a279819b36ae1825ec04b0eab3d029a"
+        }
+      ]
+    },
+    {
+      "name": "RealVisXL V5.0 FP16",
+      "sources": [
+        {
+          "repo": "SG161222/RealVisXL_V5.0",
+          "commit": "ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc",
+          "url": "https://huggingface.co/SG161222/RealVisXL_V5.0",
+          "files": [
+            "README.md",
+            "RealVisXL_V5.0_fp16.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 6938067775,
+          "inventory_sha256": "f685a368221b478f1dbd1ebb7c1451bff6aa8aec9ba10f230b51598c79056624"
+        }
+      ]
+    },
+    {
+      "name": "RPGuild ChatML 13B",
+      "sources": [
+        {
+          "repo": "chargoddard/rpguild-chatml-13b",
+          "commit": "4567dbff84ede6d399b5e1e421e222b325c1ec9e",
+          "url": "https://huggingface.co/chargoddard/rpguild-chatml-13b",
+          "gated": false,
+          "size_bytes": 26033048571,
+          "inventory_sha256": "b7fc65a5ab3c9f47d39c132a60ae709f4d1ec996c454e3d0691833db613703a0"
+        }
+      ]
+    },
+    {
+      "name": "Stable Diffusion XL Base 1.0",
+      "sources": [
+        {
+          "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+          "commit": "462165984030d82259a11f4367a4eed129e94a7b",
+          "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+          "gated": false,
+          "size_bytes": 76912765291,
+          "inventory_sha256": "d95525246e77a282cbed37868420c473e21e3f3b5d04f2d3bfe2a50c8b65b898"
+        }
+      ]
+    },
+    {
+      "name": "Supra2.5 Pro Instruct",
+      "sources": [
+        {
+          "repo": "SupraLabs/Supra2.5-Pro-Instruct",
+          "commit": "78901d93df038d77d4253c48bdaffe8276e38879",
+          "url": "https://huggingface.co/SupraLabs/Supra2.5-Pro-Instruct",
+          "gated": false,
+          "size_bytes": 529595314,
+          "inventory_sha256": "63f1bd830f6d2160c43929a7a34392befd52cc1e99f85866543e3457c83028f5"
+        }
+      ]
+    },
+    {
+      "name": "Ternary Bonsai 2 27B PTQ1_0",
+      "sources": [
+        {
+          "repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+          "commit": "839bd57023c1558945afea70a74fa83c054f35f9",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+          "files": [
+            "KNOWN_ISSUES.md",
+            "LICENSE",
+            "NOTICE.txt",
+            "README.md",
+            "Ternary-Bonsai-2-27B-PTQ1_0.gguf"
+          ],
+          "gated": false,
+          "size_bytes": 5946701821,
+          "inventory_sha256": "2b907b5f1b8e185be47e96462f78ec556049a1c8ccb3b249cd82ba454336faa7"
+        }
+      ]
+    },
+    {
+      "name": "Ternary Bonsai 2 9B PTQ1_0",
+      "sources": [
+        {
+          "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+          "commit": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf",
+          "files": [
+            "LICENSE",
+            "NOTICE.txt",
+            "README.md",
+            "SHA256SUMS",
+            "USAGE.md",
+            "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+            "Ternary-Bonsai-2-9B-mmproj-Q8_0.gguf"
+          ],
+          "gated": false,
+          "size_bytes": 2621739517,
+          "inventory_sha256": "066bfa5a2d6fc47a8d0886fa8b176f25d6bd2b7a28fb02b180e0c5baa0505747"
+        }
+      ]
+    },
+    {
+      "name": "Ternary Bonsai 2.5 27B PTQ1_0",
+      "sources": [
+        {
+          "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "commit": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "files": [
+            "LICENSE",
+            "NOTICE.txt",
+            "README.md",
+            "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf"
+          ],
+          "gated": false,
+          "size_bytes": 5993881574,
+          "inventory_sha256": "47fb5c8f5b425d91ff0f5aaf048daa02a2976ca7be591d6e349718aeae0afd1e"
+        }
+      ]
+    },
+    {
+      "name": "UAE Large V1",
+      "sources": [
+        {
+          "repo": "WhereIsAI/UAE-Large-V1",
+          "commit": "1bb1e400f5848fda9a3420cd71bb22bb4cc87b9e",
+          "url": "https://huggingface.co/WhereIsAI/UAE-Large-V1",
+          "files": [
+            ".gitattributes",
+            "1_Pooling/config.json",
+            "README.md",
+            "config.json",
+            "config_sentence_transformers.json",
+            "model.safetensors",
+            "modules.json",
+            "onnx/model.onnx",
+            "onnx/model_fp16.onnx",
+            "onnx/model_quantized.onnx",
+            "sentence_bert_config.json",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.txt"
+          ],
+          "gated": false,
+          "size_bytes": 3684290093,
+          "inventory_sha256": "6125b141c3dc57079a31ed2c6330506b1f06552b4ee478c4adf245aa751c04ab"
+        }
+      ]
+    },
+    {
+      "name": "U²-Net Background Removal (ONNX)",
+      "sources": [
+        {
+          "repo": "Heliosoph/u2net-onnx",
+          "commit": "7fc34deee10329bc039c10a73b98090d0c6f5c59",
+          "url": "https://huggingface.co/Heliosoph/u2net-onnx",
+          "files": [
+            "README.md",
+            "u2net.onnx"
+          ],
+          "gated": false,
+          "size_bytes": 176002209,
+          "inventory_sha256": "a9d19fe332dcd185af09b68ff348e13f7325259de62c02f912796b2ce9390abf"
+        }
+      ],
+      "note": "ONNX export of the full U²-Net saliency model.",
+      "links": [
+        "https://github.com/xuebinqin/U-2-Net"
+      ]
+    },
+    {
+      "name": "VoxCPM2",
+      "sources": [
+        {
+          "repo": "openbmb/VoxCPM2",
+          "commit": "7936080b41163874f38610f46f438e2c0757f9fd",
+          "url": "https://huggingface.co/openbmb/VoxCPM2",
+          "gated": false,
+          "size_bytes": 4960731830,
+          "inventory_sha256": "78cf2ed7f6be878add7da91e937b614f5fd59a742e344f46143463a0a6213b98"
+        }
+      ]
+    },
+    {
+      "name": "Wan 2.2 T2V A14B (FP8)",
+      "sources": [
+        {
+          "repo": "Comfy-Org/Wan-2.2",
+          "commit": "5df3a4a3ed0628002308022198249dbbbd045d09",
+          "url": "https://huggingface.co/Comfy-Org/Wan-2.2",
+          "files": [
+            "split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+            "split_files/diffusion_models/wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors",
+            "split_files/vae/wan_2.1_vae.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 28841662582,
+          "inventory_sha256": "f72a100cf54358ce9d9258dcd165c327ec213b9e3fb702e3e2043f0fa1018e55"
+        },
+        {
+          "repo": "Comfy-Org/Wan-2.1",
+          "commit": "d6258323e18f14c60d37899da97ca555f3118259",
+          "url": "https://huggingface.co/Comfy-Org/Wan-2.1",
+          "files": [
+            "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 6735906897,
+          "inventory_sha256": "282c69324159db71c552b80ba4bf0e8df5415fd56fcb06d447c98ca8d756ae3f"
+        }
+      ],
+      "note": "Includes the high- and low-noise denoisers and Wan 2.1 VAE. Shares the UMT5-XXL FP8 text encoder with the other Wan 2.2 entry."
+    },
+    {
+      "name": "Wan 2.2 TI2V 5B (FP16)",
+      "sources": [
+        {
+          "repo": "Comfy-Org/Wan-2.2",
+          "commit": "5df3a4a3ed0628002308022198249dbbbd045d09",
+          "url": "https://huggingface.co/Comfy-Org/Wan-2.2",
+          "files": [
+            "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+            "split_files/vae/wan2.2_vae.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 11409059808,
+          "inventory_sha256": "aaaa786d9039e970f7b81dac67656b145db1f57776f1a1d9ea91cb341ff2bf44"
+        },
+        {
+          "repo": "Comfy-Org/Wan-2.1",
+          "commit": "d6258323e18f14c60d37899da97ca555f3118259",
+          "url": "https://huggingface.co/Comfy-Org/Wan-2.1",
+          "files": [
+            "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 6735906897,
+          "inventory_sha256": "282c69324159db71c552b80ba4bf0e8df5415fd56fcb06d447c98ca8d756ae3f"
+        }
+      ],
+      "note": "Includes the FP16 denoiser and Wan 2.2 VAE. Shares the UMT5-XXL FP8 text encoder with the other Wan 2.2 entry."
+    },
+    {
+      "name": "Whisper Base English",
+      "sources": [
+        {
+          "repo": "openai/whisper-base.en",
+          "commit": "911407f4214e0e1d82085af863093ec0b66f9cd6",
+          "url": "https://huggingface.co/openai/whisper-base.en",
+          "files": [
+            "added_tokens.json",
+            "config.json",
+            "generation_config.json",
+            "merges.txt",
+            "model.safetensors",
+            "normalizer.json",
+            "preprocessor_config.json",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "gated": false,
+          "size_bytes": 294340404,
+          "inventory_sha256": "038aeb27d7f4326955d8702a8c1462b5f64a3ce8fa3068555b07d89a26b36631"
+        }
+      ]
+    },
+    {
+      "name": "Whisper Large V3 Turbo",
+      "sources": [
+        {
+          "repo": "openai/whisper-large-v3-turbo",
+          "commit": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+          "url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+          "gated": false,
+          "size_bytes": 1622466054,
+          "inventory_sha256": "89a0d5fd40cba1c00dd5c0b2238dd36134443ef7a8257c1ce9457a4b2d0aa7ac"
+        }
+      ]
+    },
+    {
+      "name": "Whisper Tiny English",
+      "sources": [
+        {
+          "repo": "openai/whisper-tiny.en",
+          "commit": "87c7102498dcde7456f24cfd30239ca606ed9063",
+          "url": "https://huggingface.co/openai/whisper-tiny.en",
+          "files": [
+            "added_tokens.json",
+            "config.json",
+            "generation_config.json",
+            "merges.txt",
+            "model.safetensors",
+            "normalizer.json",
+            "preprocessor_config.json",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "gated": false,
+          "size_bytes": 154998742,
+          "inventory_sha256": "92f8e01b461823acf652fd2a52595dd8b692dd2533a29f9c9a9fcbb2ce6a4648"
+        }
+      ]
+    },
+    {
+      "name": "Wizard Vicuna 13B Uncensored HF",
+      "sources": [
+        {
+          "repo": "TheBloke/Wizard-Vicuna-13B-Uncensored-HF",
+          "commit": "fff9ac7f0e2e7b340f2301f5f089d989fc03be67",
+          "url": "https://huggingface.co/TheBloke/Wizard-Vicuna-13B-Uncensored-HF",
+          "gated": false,
+          "size_bytes": 26034254885,
+          "inventory_sha256": "b6519b147e0c34ccfe745b3abbaddfd42912963d4cc6730d146d7a18b3596bfd"
+        }
+      ]
+    },
+    {
+      "name": "Wizard Vicuna 7B Uncensored",
+      "sources": [
+        {
+          "repo": "QuixiAI/Wizard-Vicuna-7B-Uncensored",
+          "commit": "56e0f666f0e337c1a756370983919686053455fb",
+          "url": "https://huggingface.co/QuixiAI/Wizard-Vicuna-7B-Uncensored",
+          "gated": false,
+          "size_bytes": 26956186996,
+          "inventory_sha256": "6ac5a1a6374fccea53b8cc568d59f07294b094e2a8a35723ea04110b06e18bfc"
+        }
+      ]
+    }
+  ]
+}
