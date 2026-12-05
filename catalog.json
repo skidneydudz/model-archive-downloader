@@ -843,6 +843,32 @@
       ]
     },
     {
+      "name": "Qwen4 35B A3B",
+      "sources": [
+        {
+          "repo": "Qwen/Qwen4-35B-A3B",
+          "commit": "849378c8db0d4537b7c6731738147378729d8920",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "gated": false,
+          "size_bytes": 113675734287,
+          "inventory_sha256": "9d3530e1efd2b4085b863d03e52331d519f139949445dd05235936607a3ce1cb"
+        }
+      ]
+    },
+    {
+      "name": "Qwen4 35B A3B Uncensored (OpenUncensored)",
+      "sources": [
+        {
+          "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+          "commit": "0b86787a3396095bc19ab2746ac58040ee53cc01",
+          "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+          "gated": false,
+          "size_bytes": 113677022144,
+          "inventory_sha256": "cd560bc53255f091c3d6b15dc34c2e876a127149376f42eda00a88263093b3e3"
+        }
+      ]
+    },
+    {
       "name": "RealVisXL V5.0 FP16",
       "sources": [
         {

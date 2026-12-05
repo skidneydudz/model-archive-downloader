@@ -1,12 +1,12 @@
 # Model catalogue
 
-75 models use 77 pinned Hugging Face repository revisions. Each source link opens the exact revision. **Full** includes every file at that revision. A file count indicates a selection of named files. [Machine-readable catalogue](catalog.json)
+77 models use 79 pinned Hugging Face repository revisions. Each source link opens the exact revision. **Full** includes every file at that revision. A file count indicates a selection of named files. [Machine-readable catalogue](catalog.json)
 
 Each source also includes an `inventory_sha256` fingerprint of its repository ID, revision and exact file inventory. The inventory records each file's path, size and publisher digest.
 
-Access was checked on 26 November 2026. **Public** allows anonymous downloads. For **Gated** entries, open the linked model page, accept the publisher’s terms, and use a Hugging Face account with access.
+Access was checked on 26 November 2026 for the original entries and on 5 December 2026 for Qwen4. **Public** allows anonymous downloads. For **Gated** entries, open the linked model page, accept the publisher’s terms, and use a Hugging Face account with access.
 
-Downloading all selections retrieves **14.817 TB** (14,817,211,238,012 bytes across 2,863 files). Sizes use decimal GB and TB. Each row includes all files selected for that model. The overall total counts the shared Wan encoder once. Optional Ollama downloads are separate.
+Downloading all selections retrieves **15.045 TB** (15,044,563,994,443 bytes across 2,974 files). Sizes use decimal GB and TB. Each row includes all files selected for that model. The overall total counts the shared Wan encoder once. Optional Ollama downloads are separate.
 
 | Model | Pinned sources | Download | Access |
 | --- | --- | ---: | --- |
@@ -68,6 +68,8 @@ Downloading all selections retrieves **14.817 TB** (14,817,211,238,012 bytes acr
 | Qwen3.8 27B | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) (Full) | 55.586 GB | Public |
 | Qwen3.8 27B OBLITERATED | [OBLITERATUS/Qwen3.8-27B-OBLITERATED](https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/tree/a58c3b53b3ce71551eafde2ed5ec8df48e0f4ff8) (Full) | 239.690 GB | Public |
 | Qwen3.8 Flash Next | [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/tree/812d96e10a0dd82b69d749e68693698cf6c36daa) (Full) | 360.023 GB | Public |
+| Qwen4 35B A3B | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/849378c8db0d4537b7c6731738147378729d8920) (Full) | 113.676 GB | Public |
+| Qwen4 35B A3B Uncensored (OpenUncensored) | [OpenUncensored/Qwen4-35B-A3B-Uncensored](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored/tree/0b86787a3396095bc19ab2746ac58040ee53cc01) (Full) | 113.677 GB | Public |
 | RealVisXL V5.0 FP16 | [SG161222/RealVisXL_V5.0](https://huggingface.co/SG161222/RealVisXL_V5.0/tree/ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc) (2 files) | 6.938 GB | Public |
 | RPGuild ChatML 13B | [chargoddard/rpguild-chatml-13b](https://huggingface.co/chargoddard/rpguild-chatml-13b/tree/4567dbff84ede6d399b5e1e421e222b325c1ec9e) (Full) | 26.033 GB | Public |
 | Stable Diffusion XL Base 1.0 | [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b) (Full) | 76.913 GB | Public |

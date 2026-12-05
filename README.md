@@ -2,7 +2,11 @@
 
 **[Download the Windows app (x64, 12.7 MB)](https://github.com/skidneydudz/model-archive-downloader/releases/latest/download/Model-Archive-Downloader.exe)** · [Release notes and checksum](https://github.com/skidneydudz/model-archive-downloader/releases/latest)
 
-Tick any of 75 models to download and verify on your own drive. You can check how much space your selection needs, follow each transfer and pause or resume the queue. The catalogue lists the file sizes and links to the exact Hugging Face revisions. [Browse the model catalogue](CATALOG.md)
+Tick any of 77 models to download and verify on your own drive. You can check how much space your selection needs, follow each transfer and pause or resume the queue. The catalogue lists the file sizes and links to the exact Hugging Face revisions. [Browse the model catalogue](CATALOG.md)
+
+## New in 1.1.0
+
+Under **Qwen4**, choose [Qwen4 35B A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) and the [OpenUncensored community version](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored). Each entry downloads a full checkpoint of about 113.68 GB. Allow 227.36 GB plus filesystem overhead for both. Existing archives can use the new executable with the same destination folder.
 
 ## Get started
 
@@ -11,7 +15,7 @@ Tick any of 75 models to download and verify on your own drive. You can check ho
 **Run from source.** Extract the source ZIP or clone this repository. Install Python 3.11 or newer with Tk support. On Windows, double-click **Start Model Archive.cmd**. On macOS or Linux, open the source folder in a terminal and run `python3 gui.py`. On Debian or Ubuntu, the system Python uses the `python3-tk` package. [Python downloads](https://www.python.org/downloads/)
 
 1. Choose the archive folder on your storage drive. Tick the box beside each model you want, or click **Select all**. The selection count updates as you tick.
-2. Click **Check space** to see the additional storage required. A fresh copy of all 75 models needs 14.817 TB plus filesystem overhead.
+2. Click **Check space** to see the additional storage required. A fresh copy of all 77 models needs 15.045 TB plus filesystem overhead.
 3. Click **Download selected**. Leave the drive connected through the download and checksum verification. Click **Pause** to hold the queue. When the button changes to **Resume**, the current transfer and verification positions are held in memory. Click **Resume** to continue.
 4. If you need to close the app or disconnect the drive, click **Stop** and wait for the job to stop before ejecting. Reopen the app, tick the same models, choose the same folder and click **Download selected**. The downloader checks the saved bytes and resumes partial files. **Verify files** checks completed models offline.
 
