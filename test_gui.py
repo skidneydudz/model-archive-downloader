@@ -48,6 +48,60 @@ class GuiTest(unittest.TestCase):
             time.sleep(.015)
         self.assertTrue(condition())
 
+    def test_search_and_select_shown_preserves_hidden_selections(self):
+        self.gui.filter_text.set("example/second")
+        self.gui.select_button.invoke()
+        self.assertEqual(self.gui.selection_text.get(), "1 of 2 selected")
+        self.gui.filter_text.set("First")
+        self.gui.select_button.invoke()
+        self.gui.clear_button.invoke()
+        self.gui.switch("Selected")
+        self.assertEqual([row.model["name"] for row in self.gui.visible], ["Second"])
+        self.assertEqual(self.gui.filter_text.get(), "")
+        self.gui.clear_button.invoke()
+        self.assertEqual(self.gui.visible, [])
+
+    def test_junction_shows_resolved_drive_plan_only_on_checked_folder(self):
+        storage = self.gui.storage
+        alias = self.folder / "junction"
+        actual = self.folder / "target"
+        storage.add_path(alias)
+        storage.populate(storage.version, {alias: None, actual: None}, {alias: actual})
+        storage.show_plan([{"roots": [str(actual)], "assigned": 1024, "free": 4096}])
+        self.assertEqual(storage.rows[alias].assigned, 1024)
+        self.assertEqual(storage.rows[actual].assigned, 0)
+
+    def test_drive_selection_plan_jobs_and_new_destination_invalidation(self):
+        self.worker.write_text(
+            "import json,sys\n"
+            "args=sys.argv\n"
+            "paths=[args[i+1] for i,x in enumerate(args) if x=='--destination']\n"
+            "assert len(paths)==2 and 'folder with spaces' in paths[0] and 'second folder' in paths[1]\n"
+            "assert args[args.index('--jobs')+1]=='4'\n"
+            "def send(**k): print(json.dumps(k),flush=True)\n"
+            "send(type='storage',volumes=[dict(roots=[p],free=500,assigned=100) for p in paths])\n"
+            "send(type='placement',model='First',destinations=[paths[1]],total=100,remaining=100)\n"
+            "send(type='complete',model='First',total=100,downloaded=0,remaining=100)\n"
+            "send(type='summary',total=100,remaining=100,free=1000,fits=True)\n", encoding="utf-8")
+        self.gui.storage.add_typed()
+        second = self.folder / "second folder"
+        self.gui.storage.add_path(second)
+        self.gui.jobs.set(4)
+        self.gui.rows["First"].selector.invoke()
+        self.gui.start("plan")
+        self.assertTrue(self.gui.storage.rows[second].button.instate(["disabled"]))
+        self.wait_for_child()
+        row = self.gui.rows["First"]
+        self.assertEqual(row.state.get(), "Planned")
+        self.assertEqual(row.locations, [str(second)])
+        self.assertEqual(self.gui.storage.rows[second].assigned, 100)
+        self.gui.storage.rows[second].button.invoke()
+        self.assertEqual(row.locations, [])
+        self.assertEqual(self.gui.storage.rows[second].assigned, 0)
+        self.assertEqual(self.gui.storage.destinations(), [self.folder / "folder with spaces"])
+        self.assertFalse(second.exists())
+
+
     def test_tick_pause_and_resume_preserve_worker_selection_and_progress(self):
         self.worker.write_text(
             "import json, sys\n"

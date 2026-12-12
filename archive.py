@@ -199,7 +199,34 @@ def _tree(stage, files):
 
 
 class _ConnectionBroken(Exception):
-    pass
+    def __init__(self, message, check, offset):
+        super().__init__(message)
+        self.check = check
+        self.offset = offset
+
+
+def _partial_signature(path, offset):
+    """Detect a changed or replaced partial while waiting to reconnect."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        if not offset:
+            return None
+        raise
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink > 1 or info.st_size != offset:
+        raise ArchiveError(f"Partial file changed during download: {path}")
+    return info.st_dev, info.st_ino, info.st_mtime_ns
+
+
+def _retry_wait(delay, checkpoint):
+    if checkpoint is None:
+        time.sleep(delay)
+        return
+    while delay > 0:
+        checkpoint()
+        interval = min(delay, 0.25)
+        time.sleep(interval)
+        delay -= interval
 
 
 def _copy_response(response, path, file, offset, check, progress, byte_progress=None, checkpoint=None):
@@ -242,9 +269,9 @@ def _copy_response(response, path, file, offset, check, progress, byte_progress=
             try:
                 block = response.read(min(CHUNK, end - offset))
             except (OSError, http.client.HTTPException) as exc:
-                raise _ConnectionBroken("Connection interrupted") from exc
+                raise _ConnectionBroken("Connection interrupted", check, offset) from exc
             if not block:
-                raise _ConnectionBroken("Connection closed before the expected file size")
+                raise _ConnectionBroken("Connection closed before the expected file size", check, offset)
             output.write(block)
             check.update(block)
             offset += len(block)
@@ -298,10 +325,15 @@ def _fetch(path, snapshot, file, progress, byte_progress=None, checkpoint=None):
             if (status is not None and status not in (408, 425, 429) and status < 500) or failures >= 3:
                 raise ArchiveError(f"Download failed for {file.path}: {exc}") from exc
             failures += 1
+            if isinstance(exc, _ConnectionBroken):
+                # A server ignoring Range may have restarted both the file and its hash.
+                check, size = exc.check, exc.offset
+            before = _partial_signature(path, size)
             delay = min(30, max(2**(failures - 1), getattr(exc, "retry_after", 0) or 0))
             progress(f"Retrying {file.path} in {delay}s ({exc})")
-            time.sleep(delay)
-            size, check = _length(path), _hash_existing(path, file, checkpoint=checkpoint)
+            _retry_wait(delay, checkpoint)
+            if _partial_signature(path, size) != before:
+                raise ArchiveError(f"Partial file changed during download: {path}")
 
 
 def _requested_aliases(repo_id, requested_ids):

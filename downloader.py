@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import stat
 import sys
 import threading
@@ -18,7 +17,9 @@ from urllib.parse import quote
 
 import archive
 import hub
+import storage_plan
 from pause_control import PauseControl
+from storage_plan import display_path
 
 
 CATALOG = Path(__file__).with_name("catalog.json")
@@ -243,17 +244,18 @@ def legacy_roots(destination):
     return roots
 
 
-def locate(source, destination, roots, alternatives):
-    standard = source.directory(destination)
-    candidates = [(standard, False)]
-    for root in roots[source.files is not None]:
-        try:
-            folder = archive._child(root, "models", *archive._parts(source.repo), source.commit)
-        except (PermissionError, NotADirectoryError, archive.ArchiveError):
-            # Ignore unrelated folders, links and junctions in older layouts.
-            continue
-        candidates.append((folder, source.files is not None))
-    for folder, other_sets_possible in candidates:
+def locate(source, archives, alternatives):
+    # Prefer current-format copies across all drives before trying older layouts.
+    candidates = [(dest, source.directory(dest), False) for dest in archives]
+    for dest, roots in archives.items():
+        for root in roots[source.files is not None]:
+            try:
+                folder = archive._child(root, "models", *archive._parts(source.repo), source.commit)
+            except (PermissionError, NotADirectoryError, archive.ArchiveError):
+                # Ignore unrelated folders, links and junctions in older layouts.
+                continue
+            candidates.append((dest, folder, source.files is not None))
+    for dest, folder, other_sets_possible in candidates:
         if not folder.exists():
             continue
         snapshot = read_local(folder, source, alternatives=alternatives if other_sets_possible else None)
@@ -263,15 +265,15 @@ def locate(source, destination, roots, alternatives):
             local = archive._child(folder, "files", *archive._parts(f.path))
             if not local.is_file() or archive._length(local) != f.size:
                 raise archive.ArchiveError(f"Missing or wrongly sized archived file: {local}")
-        return folder, snapshot
+        return dest, folder, snapshot
     return None
 
 
-def make_plan(action, models, destination, emit, catalog_models, control):
+def make_plan(action, models, destinations, emit, catalog_models, control):
     sources = list(dict.fromkeys(s for m in models for s in m.sources))
-    snapshots, errors, found = {}, {}, {}
+    snapshots, errors, found, existing = {}, {}, {}, {}
     with control.activity():
-        roots = legacy_roots(destination)
+        archives = {dest: legacy_roots(dest) for dest in destinations}
     known_selections = {}
     for model in catalog_models:
         for s in model.sources:
@@ -281,16 +283,18 @@ def make_plan(action, models, destination, emit, catalog_models, control):
     for s in sources:
         try:
             with control.activity():
-                item = locate(s, destination, roots, known_selections.get((s.repo,s.commit), ()))
+                item = locate(s, archives, known_selections.get((s.repo, s.commit), ()))
                 if item:
-                    folder, local = item
+                    dest, folder, local = item
+                    existing[s] = dest
                     found[s] = folder
                     snapshots[s] = local
                     if action == "verify" or s.inventory_sha256:
                         receipt(s, folder, local)
                         continue
                 elif action == "verify":
-                    raise archive.ArchiveError(f"Missing snapshot for {s.repo} @ {s.commit} in {destination}")
+                    paths = ", ".join(map(display_path, destinations))
+                    raise archive.ArchiveError(f"Missing snapshot for {s.repo} @ {s.commit} in {paths}")
             need_remote.append(s)
         except EXPECTED_ERRORS as exc:
             errors[s] = exc
@@ -331,7 +335,7 @@ def make_plan(action, models, destination, emit, catalog_models, control):
         if not failed:
             ready.append(m)
     ready.sort(key=lambda m: (sum(size(snapshots[s]) for s in m.sources), m.name.casefold()))
-    return ready, snapshots, found, bool(errors)
+    return ready, snapshots, found, existing, bool(errors)
 
 
 class Meter:
@@ -375,8 +379,8 @@ def check_gate(source):
 
 
 class Queue:
-    def __init__(self, dest, emit, snapshots, found, stack, control):
-        self.dest, self.emit, self.snapshots, self.stack = dest, emit, snapshots, stack
+    def __init__(self, targets, emit, snapshots, found, stack, control):
+        self.targets, self.emit, self.snapshots, self.stack = targets, emit, snapshots, stack
         self.found = found
         self.control = control
         self.stop = threading.Event()
@@ -401,7 +405,7 @@ class Queue:
                 for s in model.sources:
                     with self.control.activity():
                         snap = self.snapshots[s]
-                        done, stage = archive._places(s.root(self.dest), snap)
+                        done, stage = archive._places(s.root(self.targets[s]), snap)
                         if s in self.found or done.is_dir():
                             offsets = [f.size for f in snap.files]
                         else:
@@ -413,10 +417,10 @@ class Queue:
                     emit("status", model.name, "Downloading", downloaded=transfer.done, total=total, speed=0)
                 for s in model.sources:
                     with self.locks[s], self.control.activity():
-                        snap, root = self.snapshots[s], s.root(self.dest)
+                        snap, root = self.snapshots[s], s.root(self.targets[s])
                         if self.stop.is_set():
                             raise InterruptedError("Stopped.")
-                        if s in self.found or s.directory(self.dest).exists():
+                        if s in self.found or s.directory(self.targets[s]).exists():
                             for f in snap.files:
                                 transfer.update((s, f.path), f.size)
                             continue
@@ -437,11 +441,12 @@ class Queue:
                         for f in snap.files:
                             meter.update((s, f.path), f.size)
                         continue
-                    folder = self.found.get(s) or s.directory(self.dest)
+                    destination = self.targets[s]
+                    folder = self.found.get(s) or s.directory(destination)
                     write_receipt = action == "download" and (s not in self.found or
-                                    (not s.inventory_sha256 and folder == s.directory(self.dest)))
+                                    (not s.inventory_sha256 and folder == s.directory(destination)))
                     if write_receipt:
-                        self.writer(s.root(self.dest))
+                        self.writer(s.root(destination))
                     local = read_local(folder, s)
                     if fingerprint(local) != fingerprint(snap):
                         raise archive.ArchiveError(f"The archived manifest differs from {s.repo} @ {s.commit}.")
@@ -463,6 +468,38 @@ class Queue:
             return False
 
 
+def report_placement(action, emit, models, snapshots, targets, remaining, volumes, problems, failed):
+    free = sum(volume.free for volume in volumes)
+    if action != "verify":
+        drives = [dict(roots=list(map(display_path, v.roots)), free=v.free, assigned=v.assigned)
+                  for v in volumes]
+        details = " · ".join(f"{v['roots'][0]}: {v['assigned']:,} bytes assigned, {v['free']:,} free"
+                             for v in drives)
+        emit("storage", "", details, volumes=drives, fits=not problems)
+    for model in models:
+        total = sum(size(snapshots[s]) for s in model.sources)
+        missing = sum(remaining[s] for s in model.sources)
+        problem = next((problems[s] for s in model.sources if s in problems), None)
+        paths = [] if problem else list(dict.fromkeys(display_path(targets[s]) for s in model.sources))
+        emit("placement", model.name, ", ".join(paths) or "Needs space",
+             destinations=paths, remaining=missing, total=total)
+        if problem:
+            emit("error", model.name, problem)
+        elif action == "plan":
+            emit("complete", model.name, f"{total:,} bytes total; {missing:,} bytes left to download.",
+                 downloaded=total-missing, total=total, speed=0, remaining=missing, free=free)
+    if action == "plan":
+        label = "Partial inventory" if failed else "Selection"
+        required = sum(remaining.values())
+        total = sum(size(snapshots[s]) for s in remaining)
+        message = (f"{label}: {required:,} additional bytes across distinct sources. "
+                   f"{free:,} bytes free across {len(volumes)} volume(s).")
+        if problems:
+            message += " The full selection needs more space."
+        emit("summary", "", message, action="plan", total=total, remaining=required,
+             free=free, fits=not problems, partial=failed)
+
+
 def run(args, emit):
     control = PauseControl(emit)
     if args.interactive_control:
@@ -481,41 +518,22 @@ def run(args, emit):
             emit("status", m.name, ", ".join(s.repo for s in m.sources), m.sources[0])
         return 0
     with control.activity():
-        dest = archive._archive_root(args.destination.expanduser())
+        destinations = list(dict.fromkeys(archive._archive_root(path.expanduser()) for path in args.destination))
+        volumes = storage_plan.inspect_volumes(destinations)
         for m in models:
             emit("status", m.name, "Reading local inventory" if args.action=="verify" else "Checking archive and catalogue")
-    ready, snapshots, found, failed = make_plan(args.action, models, dest, emit, catalog.values(), control)
-    if args.action == "plan":
-        existing_parent = dest
-        while not existing_parent.exists() and existing_parent.parent != existing_parent:
-            existing_parent = existing_parent.parent
-        free = shutil.disk_usage(existing_parent).free
-        unique_missing = {}
-        for m in ready:
-            total = sum(size(snapshots[s]) for s in m.sources)
-            try:
-                for s in m.sources:
-                    if s not in unique_missing:
-                        unique_missing[s] = 0 if s in found else archive.bytes_to_download(s.root(dest), snapshots[s])
-                missing = sum(unique_missing[s] for s in m.sources)
-                emit("complete", m.name, f"{total:,} bytes total; {missing:,} bytes left to download.",
-                     downloaded=total-missing, total=total, speed=0, remaining=missing, free=free)
-            except EXPECTED_ERRORS as exc:
-                emit("error", m.name, str(exc))
-                failed = True
-        label = "Partial inventory" if failed else "Selection"
-        required = sum(unique_missing.values())
-        total = sum(size(snapshots[s]) for s in unique_missing)
-        fit = required == 0 or required + archive.RESERVE_BYTES <= free
-        message = (f"{label}: {required:,} additional bytes across distinct sources. "
-                   f"{free:,} bytes free at destination.")
-        if not fit:
-            message += " The full selection needs more space."
-        emit("summary", "", message, action="plan", total=total, remaining=required,
-             free=free, fits=fit, partial=failed)
-    else:
+    ready, snapshots, found, existing, failed = make_plan(
+        args.action, models, destinations, emit, catalog.values(), control)
+    if not ready and args.action != "plan":
+        return int(failed)
+    with control.activity():
+        targets, remaining, problems = storage_plan.distribute(ready, snapshots, existing, volumes)
+        report_placement(args.action, emit, ready, snapshots, targets, remaining, volumes, problems, failed)
+    if problems:
+        return 1
+    if args.action != "plan":
         with ExitStack() as stack, ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            queue = Queue(dest, emit, snapshots, found, stack, control)
+            queue = Queue(targets, emit, snapshots, found, stack, control)
             tasks = [pool.submit(queue.run, model, args.action) for model in ready]
             try:
                 for task in as_completed(tasks):
@@ -534,7 +552,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("list","plan","download","verify"))
     parser.add_argument("--catalog", type=Path, default=CATALOG, help="Catalogue JSON file")
-    parser.add_argument("--destination", type=Path, help="Folder where the archive is stored")
+    parser.add_argument("--destination", action="append", type=Path,
+                        help="Archive folder. Repeat to distribute models across drives.")
     parser.add_argument("--json-events", action="store_true", help="Print one JSON event per line")
     parser.add_argument("--interactive-control", action="store_true",
                         help="Read pause and resume commands from stdin while downloading or verifying")

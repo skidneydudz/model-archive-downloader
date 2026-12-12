@@ -1,10 +1,14 @@
 # Model Archive Downloader
 
-**[Download the Windows app (x64, 12.7 MB)](https://github.com/skidneydudz/model-archive-downloader/releases/latest/download/Model-Archive-Downloader.exe)** · [Release notes and checksum](https://github.com/skidneydudz/model-archive-downloader/releases/latest)
+**[Download the latest published Windows app (x64)](https://github.com/skidneydudz/model-archive-downloader/releases/latest/download/Model-Archive-Downloader.exe)** · [Release notes and checksum](https://github.com/skidneydudz/model-archive-downloader/releases/latest)
 
-Tick any of 77 models to download and verify on your own drive. You can check how much space your selection needs, follow each transfer and pause or resume the queue. The catalogue lists the file sizes and links to the exact Hugging Face revisions. [Browse the model catalogue](CATALOG.md)
+Tick any of 77 models to download and verify across one or more storage drives. You can check how much space your selection needs, follow each transfer and pause or resume the queue. The catalogue lists the file sizes and links to the exact Hugging Face revisions. [Browse the model catalogue](CATALOG.md)
 
-## New in 1.1.0
+## New in 1.2.0
+
+Select multiple drives and click **Check space** to preview where each model will go. Search by model or publisher, sort by size and choose how many downloads run together. If a connection drops, the downloader retries and keeps the progress already saved.
+
+## Qwen4 models
 
 Under **Qwen4**, choose [Qwen4 35B A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) and the [OpenUncensored community version](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored). Each entry downloads a full checkpoint of about 113.68 GB. Allow 227.36 GB plus filesystem overhead for both. Existing archives can use the new executable with the same destination folder.
 
@@ -14,10 +18,17 @@ Under **Qwen4**, choose [Qwen4 35B A3B](https://huggingface.co/Qwen/Qwen4-35B-A3
 
 **Run from source.** Extract the source ZIP or clone this repository. Install Python 3.11 or newer with Tk support. On Windows, double-click **Start Model Archive.cmd**. On macOS or Linux, open the source folder in a terminal and run `python3 gui.py`. On Debian or Ubuntu, the system Python uses the `python3-tk` package. [Python downloads](https://www.python.org/downloads/)
 
-1. Choose the archive folder on your storage drive. Tick the box beside each model you want, or click **Select all**. The selection count updates as you tick.
-2. Click **Check space** to see the additional storage required. A fresh copy of all 77 models needs 15.045 TB plus filesystem overhead.
-3. Click **Download selected**. Leave the drive connected through the download and checksum verification. Click **Pause** to hold the queue. When the button changes to **Resume**, the current transfer and verification positions are held in memory. Click **Resume** to continue.
-4. If you need to close the app or disconnect the drive, click **Stop** and wait for the job to stop before ejecting. Reopen the app, tick the same models, choose the same folder and click **Download selected**. The downloader checks the saved bytes and resumes partial files. **Verify files** checks completed models offline.
+1. In **Storage**, tick the drives to use. Each uses a folder called `Model Archive` at the drive root on Windows. For an existing archive or another location, choose **Add folder…** or **Type path**. Click **Refresh** after connecting a drive.
+2. Search by model or publisher, sort by size, then tick individual models or use **Select shown**. The **Selected** tab includes choices hidden by a search.
+3. Click **Check space**. The **Transfers** tab shows each model’s planned drive. The sidebar shows free space and the amount assigned to each drive. A fresh copy of all 77 models needs 15.045 TB plus filesystem overhead.
+4. Choose **Parallel downloads** (1–8, default 2) and click **Download selected**. The queue starts with smaller models. Follow the speed, bytes left and verification progress on the **Transfers** tab. **Pause** and **Resume** hold and continue the current job.
+5. Before unplugging a drive, click **Stop** and wait for the job to stop. To continue later, select the same folders and models and click **Download selected**. **Verify files** checks completed models across the selected folders offline.
+
+### How the app shares storage
+
+The planner assigns large models first, balancing the fraction of available space used on each selected volume. Each fresh model needs room on one drive. The planner counts folders on the same volume once, reserves 64 MiB on each drive and checks capacity again before downloading. When space runs out in the preview, add a drive or reduce the selection. A transfer only starts when the planned models fit.
+
+Existing files stay in place. Partial downloads resume on the volume that holds them. If several models use an identical source, the downloader stores it once. An existing or shared component may therefore appear on a different drive from the rest of a model. Select all those drives for offline verification.
 
 The downloader uses Python's standard library. You can run the command-line interface on a system without Tk. Downloading and verifying weights work on a computer without a GPU.
 
@@ -33,12 +44,12 @@ Run these commands from the source folder. On macOS and Linux, use `python3` whe
 
 ```powershell
 py -3 downloader.py list
-py -3 downloader.py plan --all --destination "D:\Model Archive"
+py -3 downloader.py plan --all --destination "D:\Model Archive" --destination "F:\Model Archive"
 py -3 downloader.py download --model "RealVisXL V5.0 FP16" --destination "D:\Model Archive"
 py -3 downloader.py verify --model "RealVisXL V5.0 FP16" --destination "D:\Model Archive"
 ```
 
-Repeat `--model` to select several entries. Use `download --all` or `verify --all` with your destination to process the full catalogue. Downloads start with the smallest models, two at a time. Change concurrency with `--jobs 1` through `--jobs 8`. Use `--json-events` for machine-readable progress.
+Repeat **--destination** to include more archive folders in a plan, download or verification. Repeat `--model` to select several entries. Use `download --all` or `verify --all` with your destination to process the full catalogue. Downloads start with the smallest models, two at a time. Change concurrency with `--jobs 1` through `--jobs 8`. Use `--json-events` for machine-readable progress.
 
 ## What gets archived
 

@@ -11,6 +11,7 @@ from unittest.mock import patch
 import archive
 import downloader
 import hub
+import storage_plan
 
 
 COMMIT = "a" * 40
@@ -27,7 +28,8 @@ class Response(io.BytesIO):
 
 class PublicDownloaderTests(unittest.TestCase):
     def setUp(self):
-        temp = self.enterContext(tempfile.TemporaryDirectory())
+        # A deeply nested system temp directory can put selected-file fixtures over MAX_PATH.
+        temp = self.enterContext(tempfile.TemporaryDirectory(dir=archive._archive_root(tempfile.gettempdir())))
         self.base = Path(temp)
         self.dest = self.base / "chosen archive"
         self.catalog = self.base / "catalog.json"
@@ -97,6 +99,122 @@ class PublicDownloaderTests(unittest.TestCase):
         self.assertGreater(summary["free"],0)
         self.assertFalse(summary["partial"])
         self.assertFalse(self.transfers)
+
+    def test_two_drives_preview_download_and_offline_verify_shared_files(self):
+        second = self.base / "second drive"
+        selection = ("--destination", str(second), "--model", "High", "--model", "Low", "--model", "Complete")
+        capacity = {self.dest: 25, second: 18}
+
+        def probe(path):
+            return path, capacity[path] + archive.RESERVE_BYTES
+
+        with patch.object(storage_plan, "probe_volume", side_effect=probe):
+            code, preview = self.invoke("plan", *selection)
+            self.assertEqual(code, 0, preview)
+            volumes = next(e["volumes"] for e in preview if e["type"] == "storage")
+            self.assertEqual([v["assigned"] for v in volumes], [25, 18])
+            self.assertFalse(self.dest.exists() or second.exists())
+            self.assertEqual(preview[-1]["remaining"], 43)
+            code, transfers = self.invoke("download", *selection, jobs=2)
+            self.assertEqual(code, 0, transfers)
+            self.assertEqual(len(list(self.dest.rglob("manifest.json"))), 3)
+            self.assertEqual(len(list(second.rglob("manifest.json"))), 1)
+            self.looked_up.clear()
+            code, verified = self.invoke("verify", *selection)
+            self.assertEqual(code, 0, verified)
+            self.assertFalse(self.looked_up)
+            for events in (preview, transfers, verified):
+                placements = {e["model"]: e["destinations"] for e in events if e["type"] == "placement"}
+                primary = storage_plan.display_path(self.dest)
+                self.assertEqual(placements["Complete"], [primary])
+                self.assertEqual(placements["Low"], [primary])
+                self.assertCountEqual(placements["High"], [primary, storage_plan.display_path(second)])
+
+    def test_same_filesystem_capacity_once_and_no_transfer_if_too_small(self):
+        other = self.base / "another folder"
+        selection = ("--destination", str(other), "--destination", str(self.dest),
+                     "--model", "Low", "--model", "Complete")
+        free = archive.RESERVE_BYTES + 20
+        with patch.object(storage_plan, "probe_volume", return_value=(1, free)):
+            code, preview = self.invoke("plan", *selection)
+            self.assertEqual(code, 1)
+            self.assertEqual(preview[-1]["free"], free)
+            self.assertFalse(preview[-1]["fits"])
+            self.assertEqual(preview[-1]["remaining"], 25)
+            self.assertEqual(self.invoke("download", *selection)[0], 1)
+        self.assertFalse(self.dest.exists() or other.exists())
+        self.assertFalse(self.transfers)
+
+    def test_fresh_multisource_model_requires_one_drive(self):
+        selection = ("--destination", str(self.base / "other"), "--model", "High")
+        with patch.object(storage_plan, "probe_volume", side_effect=lambda path: (path, archive.RESERVE_BYTES + 20)):
+            code, events = self.invoke("download", *selection)
+        self.assertEqual(code, 1)
+        self.assertIn("single drive", events[-1]["message"])
+        self.assertFalse(self.transfers)
+
+    def test_planner_recovers_when_both_greedy_orders_strand_space(self):
+        # Two 12-byte slots fit 6+4+2 and 5+3+2+2. Both greedy plans leave 1 byte per drive.
+        models = []
+        for index, length in enumerate((6, 5, 4, 3, 2, 2, 2)):
+            repo = f"lab/release{index}"
+            self.payload[repo] = {"weights": b"W" * length}
+            models.append(self.model(f"Example {index}", self.source(repo)))
+        self.set_catalog(models)
+        with patch.object(storage_plan, "probe_volume", side_effect=lambda path: (path, archive.RESERVE_BYTES + 12)):
+            code, events = self.invoke("plan", "--all", "--destination", str(self.base / "other"))
+        self.assertEqual(code, 0, events)
+        volumes = next(e["volumes"] for e in events if e["type"] == "storage")
+        self.assertEqual([v["assigned"] for v in volumes], [12, 12])
+        self.assertFalse(self.transfers)
+
+    def test_partial_on_second_drive_takes_priority_and_must_fit_there(self):
+        second = self.base / "resumable"
+        selection = ("--destination", str(second), "--model", "Complete")
+        snap = self.resolve("maker/common", COMMIT)
+        _, partial = archive._places(second, snap)
+        (partial / "files").mkdir(parents=True)
+        (partial / "files" / "encoder.bin").write_bytes(b"EE")
+        capacity = {self.dest: 100, second: 4}
+
+        def probe(path):
+            return path, archive.RESERVE_BYTES + capacity[path]
+
+        with patch.object(storage_plan, "probe_volume", side_effect=probe):
+            code, events = self.invoke("download", *selection)
+            self.assertEqual(code, 1)
+            self.assertFalse(self.transfers)
+            self.assertIn("partial", events[-1]["message"])
+            capacity[second] = 5
+            code, events = self.invoke("plan", *selection)
+            self.assertEqual((code, events[-1]["remaining"]), (0, 5))
+            self.assertEqual(self.invoke("download", *selection)[0], 0)
+        self.assertIn(("maker/common", "encoder.bin", 2), self.transfers)
+        self.assertFalse(self.dest.exists())
+        self.assertEqual(self.invoke("verify", *selection)[0], 0)
+
+    def test_legacy_archive_on_secondary_drive_is_reused(self):
+        second = self.base / "old drive"
+        spec, snapshot = self.pinned("maker/wan", ["lo.gguf"])
+        self.set_catalog([self.model("Low", spec)])
+        self.legacy(second / "Old releases" / "selected-files", snapshot)
+        self.looked_up.clear()
+        for action in ("plan", "download", "verify"):
+            code, events = self.invoke(action, "--destination", str(second), "--all")
+            self.assertEqual(code, 0, events)
+            location = next(e for e in events if e["type"] == "placement")
+            self.assertEqual(location["destinations"], [storage_plan.display_path(second)])
+        self.assertFalse(self.dest.exists())
+        self.assertFalse(self.looked_up or self.transfers)
+
+    def test_inaccessible_destination_prevents_any_transfer(self):
+        invalid = self.base / "a file"
+        invalid.write_text("unchanged")
+        code, events = self.invoke("download", "--model", "Complete", "--destination", str(invalid))
+        self.assertEqual(code, 1)
+        self.assertIn("Choose a folder", events[-1]["message"])
+        self.assertFalse(self.looked_up or self.transfers)
+        self.assertFalse(self.dest.exists())
 
     def test_two_selections_shared_dependency_and_full_repo_verify_offline(self):
         selection = ("--model","high","--model","low","--model","complete")
