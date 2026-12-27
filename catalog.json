@@ -163,6 +163,227 @@
       ]
     },
     {
+      "name": "DudZ 1.5B DeepSeek Qwen (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-1.5B-DeepSeek-Qwen-Experimental",
+          "commit": "3123c176d3d0987146b8d6e2c0c2a3aae221f306",
+          "url": "https://huggingface.co/jamescaden/DudZ-1.5B-DeepSeek-Qwen-Experimental",
+          "gated": false,
+          "size_bytes": 16152079056,
+          "inventory_sha256": "d19f2bdab6dd5125c4cb2469a3c3762278ac632bd5e76f47730607d0dd76d466"
+        }
+      ]
+    },
+    {
+      "name": "DudZ DeepSeek Qwen 32B (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-DeepSeek-Qwen-32B-Experimental",
+          "commit": "18bb7639b6517c3e2d871d80e7bba64773606040",
+          "url": "https://huggingface.co/jamescaden/DudZ-DeepSeek-Qwen-32B-Experimental",
+          "gated": false,
+          "size_bytes": 59554029129,
+          "inventory_sha256": "06a967fa3c2abe9451fc6f5f05fdef76964d1ace36ae907f88089220d267971d"
+        }
+      ]
+    },
+    {
+      "name": "DudZ DeepSeek Qwen 32B Fast Trained (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-DeepSeek-Qwen-32B-Fast-Trained-Experimental",
+          "commit": "887124d9d8e540b941cb4ff20606d58293b6f92a",
+          "url": "https://huggingface.co/jamescaden/DudZ-DeepSeek-Qwen-32B-Fast-Trained-Experimental",
+          "gated": false,
+          "size_bytes": 61017275534,
+          "inventory_sha256": "e395bd7d63dc990325100b723455ecf96e7fd0ee2d75fce9f46880d0c78bcc79"
+        }
+      ]
+    },
+    {
+      "name": "DudZ DreamShaper 8",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-DreamShaper-8",
+          "commit": "a5f6574b304c4adcee9cd53539d61a6b122c8893",
+          "url": "https://huggingface.co/jamescaden/DudZ-DreamShaper-8",
+          "gated": false,
+          "size_bytes": 6415613176,
+          "inventory_sha256": "8652e56de4d6283a1f87f767a15afbf21c41d167938c3c71f6bb885f379e9b03"
+        }
+      ]
+    },
+    {
+      "name": "DudZ DreamShaper 8 Uncensored",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-DreamShaper-8-Uncensored",
+          "commit": "db36660efa65ef59f2686b08d5a9030bb70d4702",
+          "url": "https://huggingface.co/jamescaden/DudZ-DreamShaper-8-Uncensored",
+          "gated": false,
+          "size_bytes": 6409061541,
+          "inventory_sha256": "33c8780be223ca6162ea8fff2d9eda34516ab7e373a00d656915920201b094e0"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Fusion Qwen3 4B",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Fusion-Qwen3-4B",
+          "commit": "e6b8da5796544ad93296872cf7a46f91b27badee",
+          "url": "https://huggingface.co/jamescaden/DudZ-Fusion-Qwen3-4B",
+          "gated": false,
+          "size_bytes": 5312817658,
+          "inventory_sha256": "0a4878218cd79bddbd5428407f5def7e25588b845d7b09920a5db940d2c1748b"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Kestrel Archer Algorithms T2 (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Kestrel-Archer-Algorithms-T2-Experimental",
+          "commit": "4f3b115d8eb6e429d51a679b5bfe9ff5f85bff53",
+          "url": "https://huggingface.co/jamescaden/DudZ-Kestrel-Archer-Algorithms-T2-Experimental",
+          "gated": false,
+          "size_bytes": 12195047814,
+          "inventory_sha256": "53d2f3e9ad81ea81526138fa503a944792c53e133489f9b868b81585fb99e50d"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Kestrel Maths Light and Small (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Kestrel-Maths-Light-Small-Experimental",
+          "commit": "6a2defdd79fa3c4faa7a25bb1eeb87957d3dc0a6",
+          "url": "https://huggingface.co/jamescaden/DudZ-Kestrel-Maths-Light-Small-Experimental",
+          "gated": false,
+          "size_bytes": 6971583289,
+          "inventory_sha256": "da2db52b3c89c241b3265962660955cf9602e20f583bcafc41a86664ad92a2d2"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Kestrel Maths T1 and T2 (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Kestrel-Maths-T1-T2-Experimental",
+          "commit": "0ff889b169b80a7fb848cff7a5ae705e2a6151e4",
+          "url": "https://huggingface.co/jamescaden/DudZ-Kestrel-Maths-T1-T2-Experimental",
+          "gated": false,
+          "size_bytes": 4387801277,
+          "inventory_sha256": "15bcb42db29227f8ef2be5f33e0986477ff90046b586bff0b58e6039a85b427e"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Kestrel Maths Vision History (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Kestrel-Maths-Vision-History-Experimental",
+          "commit": "726ec6483a7807f9de46f3bf6867522d004c7ae5",
+          "url": "https://huggingface.co/jamescaden/DudZ-Kestrel-Maths-Vision-History-Experimental",
+          "gated": false,
+          "size_bytes": 8063228,
+          "inventory_sha256": "6cd4c11e082a6df44f075a6545652f6914395cc3a86a72c1ceba15f36923e4f7"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Kestrel One 0.2.1",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Kestrel-One",
+          "commit": "05708dfc8ec8c7c84d5511278d2b54de9e198044",
+          "url": "https://huggingface.co/jamescaden/DudZ-Kestrel-One",
+          "gated": false,
+          "size_bytes": 3935483381,
+          "inventory_sha256": "822fb506973443664487583bcc6e0294e880853ce7e0dfc89a6e4ae6b5cd59c1"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Kestrel One 0.3.0",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Kestrel-One-0.3.0",
+          "commit": "8921b7e567da01da091a2ee0757e48f55bd7a0e4",
+          "url": "https://huggingface.co/jamescaden/DudZ-Kestrel-One-0.3.0",
+          "gated": false,
+          "size_bytes": 3953464906,
+          "inventory_sha256": "129594c823d5fef6fec8113cf0ec9eaa24acba0338463f0cdd42ea5939908086"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Kestrel Quality, Compact and Lite (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Kestrel-Quality-Compact-Lite-Experimental",
+          "commit": "b932a968537191a73ec6545837d046b48ffcf14b",
+          "url": "https://huggingface.co/jamescaden/DudZ-Kestrel-Quality-Compact-Lite-Experimental",
+          "gated": false,
+          "size_bytes": 47773518487,
+          "inventory_sha256": "34e72e70d312b49c62e36faf85cbc51c0e83b71ba0645101ce99111ff7303094"
+        }
+      ]
+    },
+    {
+      "name": "DudZ KZ22 Multi-Model (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-KZ22-Multi-Model-Experimental",
+          "commit": "1172479e9edc0987334467aec3dd7b8933cd3270",
+          "url": "https://huggingface.co/jamescaden/DudZ-KZ22-Multi-Model-Experimental",
+          "gated": false,
+          "size_bytes": 46615618482,
+          "inventory_sha256": "7526286452c48f7d0b72652d8b89d846d4abb02474de52c9f3e0c1c35839953c"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Qwen3 0.6B Math and Code (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Qwen3-0.6B-Math-Code-Experimental",
+          "commit": "fbe3724d5a1574cc0a819d492bebfdef2150bcf0",
+          "url": "https://huggingface.co/jamescaden/DudZ-Qwen3-0.6B-Math-Code-Experimental",
+          "gated": false,
+          "size_bytes": 1208036409,
+          "inventory_sha256": "f4d4458020ea0b8952fb136fa49867545d17a05048ff4e50df249a54e2403e5f"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Qwen3.5 2B Osmium (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Qwen3.5-2B-Osmium-Experimental",
+          "commit": "6b6aff53749322685b8f36f994198d71fcde5d2d",
+          "url": "https://huggingface.co/jamescaden/DudZ-Qwen3.5-2B-Osmium-Experimental",
+          "gated": false,
+          "size_bytes": 2274498561,
+          "inventory_sha256": "ec2d4b9ce194b166a4a66798a564c93389b55b2a675f49d2c7815ef820e2f087"
+        }
+      ]
+    },
+    {
+      "name": "DudZ Qwen4 Pocket and Lean (Experimental)",
+      "sources": [
+        {
+          "repo": "jamescaden/DudZ-Qwen4-Pocket-Lean-Experimental",
+          "commit": "c40493dbe813f48f555b5ed4e6a8fab9e3474392",
+          "url": "https://huggingface.co/jamescaden/DudZ-Qwen4-Pocket-Lean-Experimental",
+          "gated": false,
+          "size_bytes": 42757589109,
+          "inventory_sha256": "bcaac706d32941b6133a907f05ac8e7150fd66f321e3e3df246c13d8c84fa6aa"
+        }
+      ]
+    },
+    {
       "name": "English Accent Classifier",
       "sources": [
         {
@@ -390,6 +611,84 @@
           "gated": false,
           "size_bytes": 393510050371,
           "inventory_sha256": "87ccee4bd1892ae82c445ce4f38c5bc35f4b11697f104253ef884698a871c293"
+        }
+      ]
+    },
+    {
+      "name": "Kestrel",
+      "sources": [
+        {
+          "repo": "jamescaden/Kestrel",
+          "commit": "7a5f774edc97961ff1f96f60bb3a907a852c5da3",
+          "url": "https://huggingface.co/jamescaden/Kestrel",
+          "gated": false,
+          "size_bytes": 27679881948,
+          "inventory_sha256": "d940e46cf9bd4e28a08ec40c0e8face1d338cea52bcdca89859067bf90c7a8e5"
+        }
+      ]
+    },
+    {
+      "name": "Kestrel Algorithms Q5",
+      "sources": [
+        {
+          "repo": "jamescaden/Kestrel-Algorithms-Q5",
+          "commit": "6cbf3c59a4fcf0a0dadce487bdecd7229b3d0078",
+          "url": "https://huggingface.co/jamescaden/Kestrel-Algorithms-Q5",
+          "gated": false,
+          "size_bytes": 1293267965,
+          "inventory_sha256": "220a6ede246fee72b686ce53cd153ce529d09d790367292bdfe7bda66a7582eb"
+        }
+      ]
+    },
+    {
+      "name": "Kestrel Maths Verify",
+      "sources": [
+        {
+          "repo": "jamescaden/Kestrel-Maths-Verify",
+          "commit": "1e2b70b0b856ee8d1526d54d36136f46d8d9c593",
+          "url": "https://huggingface.co/jamescaden/Kestrel-Maths-Verify",
+          "gated": false,
+          "size_bytes": 3638838010,
+          "inventory_sha256": "1791743664d8567834a7b2682fa6d6fd9e89e6f189fbd0ce6deeb8bf96426c7d"
+        }
+      ]
+    },
+    {
+      "name": "Kestrel Maths Vision",
+      "sources": [
+        {
+          "repo": "jamescaden/Kestrel-Maths-Vision",
+          "commit": "45184f335482ae1e19b23311585b9e7c1d1f6037",
+          "url": "https://huggingface.co/jamescaden/Kestrel-Maths-Vision",
+          "gated": false,
+          "size_bytes": 1388676210,
+          "inventory_sha256": "a6055d287d83d37b9b3c130bb4651553629df8ea35ebaedecbbdbb9712ee7ace"
+        }
+      ]
+    },
+    {
+      "name": "Kestrel Maths Vision 0.6.3",
+      "sources": [
+        {
+          "repo": "jamescaden/Kestrel-Maths-Vision-0.6.3",
+          "commit": "ab55415bca4dbc96ce8b7d9eabccceb14ab4fffd",
+          "url": "https://huggingface.co/jamescaden/Kestrel-Maths-Vision-0.6.3",
+          "gated": false,
+          "size_bytes": 1295271954,
+          "inventory_sha256": "5d39aa4021e1b374a88fd7a3d18daee4270a1092fc49be20108f2ecbd402455f"
+        }
+      ]
+    },
+    {
+      "name": "Kestrel Osmium 1.5B",
+      "sources": [
+        {
+          "repo": "jamescaden/Kestrel-Osmium-1.5B",
+          "commit": "a0ac34ca565cc514f063468b1b8bd3de6b4eb659",
+          "url": "https://huggingface.co/jamescaden/Kestrel-Osmium-1.5B",
+          "gated": false,
+          "size_bytes": 4674144986,
+          "inventory_sha256": "a7b6e8c462b10792ee5f7d13e88b9dc8274612e61b1963bce9c7de19e2598910"
         }
       ]
     },
@@ -677,6 +976,66 @@
       "note": "Includes the quantized image model, generation and editing workflows, text encoder, VAE and publisher licence."
     },
     {
+      "name": "Qwen-Image 2.1 Uncensored Omni BF16",
+      "sources": [
+        {
+          "repo": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+          "commit": "af0343c259513913de8056af85819c70f627d681",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+          "files": [
+            "ComfyUI_workflows/Qwen-Image-2.1-Uncensored-Omni-35step-i2i-example.json",
+            "ComfyUI_workflows/Qwen-Image-2.1-Uncensored-Omni-35step-t2i-example.json",
+            "LICENSE",
+            "Notice",
+            "README.md",
+            "SHA256SUMS",
+            "qwen-image-2.1-step90000-BF16/config.json",
+            "qwen-image-2.1-step90000-BF16/diffusion_pytorch_model.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 14230341789,
+          "inventory_sha256": "2ec7cb275cb9e2305f31597be2d2be1cc90adfc1f2b57195e9aeba8f3a9bac78"
+        },
+        {
+          "repo": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+          "commit": "e47d5ee99615d3ad28d32359b8d49c7492c70e40",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+          "files": [
+            "workflow_example.json"
+          ],
+          "gated": false,
+          "size_bytes": 14487,
+          "inventory_sha256": "18ea18d673b509a1093b5de731629a5e896be17730429149fa008df51259cb34"
+        },
+        {
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "commit": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+          "files": [
+            "README.md",
+            "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+            "vae/qwen_image_2.1_vae_bf16.safetensors"
+          ],
+          "gated": false,
+          "size_bytes": 10026315595,
+          "inventory_sha256": "f7db2bb4218df00178c6ba7ffbf94a3ddfcfcd5701362d163e7813ca5da84d83"
+        },
+        {
+          "repo": "Qwen/Qwen-Image-2.1",
+          "commit": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+          "files": [
+            "LICENSE",
+            "README.md"
+          ],
+          "gated": false,
+          "size_bytes": 13538,
+          "inventory_sha256": "c7f5f077c2601afc164a8e63174ebceabd53d1cb9a326032d8d811f7b05cffd0"
+        }
+      ],
+      "note": "Includes the ChatR Labs BF16 model, ComfyUI workflows, INT8 text encoder, BF16 VAE and base licence. Use workflow_example.json with the supplied encoder. The 35-step examples default to a separate BF16 text encoder."
+    },
+    {
       "name": "Qwen2 Audio 7B Instruct",
       "sources": [
         {
@@ -815,6 +1174,28 @@
         "https://ollama.com/library/qwen3.8:27b-q4_K_M"
       ],
       "note": "Ollama also distributes a separate Q4_K_M build with a projector."
+    },
+    {
+      "name": "Qwen3.8 27B NariQ 3.0bpw GGUF",
+      "sources": [
+        {
+          "repo": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+          "commit": "f886dfa7581169661d218f22fc83a186b78e385a",
+          "url": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
+          "files": [
+            "LICENSE",
+            "NOTICE",
+            "Qwen3.8-27B-NariQ-3.0bpw.gguf",
+            "Qwen3.8-27B-NariQ-mmproj-BF16.gguf",
+            "README.md",
+            "SHA256SUMS"
+          ],
+          "gated": false,
+          "size_bytes": 11054799198,
+          "inventory_sha256": "620e6091088189224487a6f2dbc64bcb8efe61c0f682f25e83b1c51e90cd558d"
+        }
+      ],
+      "note": "Includes the 3.0-bit GGUF and BF16 vision projector."
     },
     {
       "name": "Qwen3.8 27B OBLITERATED",

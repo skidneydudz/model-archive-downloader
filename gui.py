@@ -54,6 +54,12 @@ class ArchiveWindow:
         self.gate_items = None
         self.retry_button = None
         self.rows = {}
+        self.bundled = {model["name"] for model in models}
+        self.account_names = set()
+        self.account_author = ""
+        self.loading_account = False
+        self.account_result = None
+        self.account_load_button = None
         self.section = "Catalogue"
         self.filter_text = tk.StringVar(root)
         self.order = tk.StringVar(root, "Name A–Z")
@@ -76,7 +82,7 @@ class ArchiveWindow:
         sidebar.grid(row=0, column=0, sticky="nsew")
         sidebar.pack_propagate(False)
         brand(sidebar).pack(anchor="w", padx=19, pady=(19, 20))
-        for section in ("Catalogue", "Selected", "Transfers"):
+        for section in ("Catalogue", "My models", "Selected", "Transfers"):
             tab = SectionButton(sidebar, section, lambda value=section: self.switch(value))
             tab.pack(fill="x", padx=10, pady=1)
             self.tabs[section] = tab
@@ -127,6 +133,10 @@ class ArchiveWindow:
         self.clear_button.pack(side="left", padx=5)
         self.matches = tk.Label(toolbar, bg=PAPER, fg=MUTED, font="ArchiveSmall")
         self.matches.pack(side="left", padx=3)
+        self.account_button = ttk.Button(toolbar, text="Load my models", command=self.load_account)
+        self.publisher_button = ttk.Button(toolbar, text="DudZ & Kestrel",
+                                           command=lambda: self.filter_text.set("jamescaden"))
+        self.has_dudz = any(m["sources"][0]["repo"].startswith("jamescaden/") for m in models)
         self.parallel = ttk.Combobox(toolbar, state="readonly", values=tuple(range(1, 9)),
                                      width=3, textvariable=self.jobs)
         self.parallel.pack(side="right")
@@ -216,18 +226,31 @@ class ArchiveWindow:
     def switch(self, section):
         self.section = section
         self.heading.configure(text="Model catalogue" if section == "Catalogue" else section)
+        if section == "My models":
+            self.account_button.pack(side="left", padx=7)
+        else:
+            self.account_button.pack_forget()
         self.filter_text.set("")
         self.update_counts()
 
     def update_counts(self):
-        counts = (len(self.rows), sum(row.checked.get() for row in self.rows.values()), len(self.active))
+        counts = (len(self.bundled), len(self.account_names),
+                  sum(row.checked.get() for row in self.rows.values()), len(self.active))
         for (section, tab), count in zip(self.tabs.items(), counts):
             tab.update_tab(section == self.section, count)
 
     def render_list(self, *, reset_scroll=True):
         terms = self.filter_text.get().casefold().split()
+        if self.has_dudz and self.section == "Catalogue" and not terms:
+            self.publisher_button.pack(side="left", padx=7)
+        else:
+            self.publisher_button.pack_forget()
         rows = list(self.rows.values())
-        if self.section == "Selected":
+        if self.section == "Catalogue":
+            rows = [row for name, row in self.rows.items() if name in self.bundled]
+        elif self.section == "My models":
+            rows = [row for name, row in self.rows.items() if name in self.account_names]
+        elif self.section == "Selected":
             rows = [row for row in rows if row.checked.get()]
         elif self.section == "Transfers":
             rows = [self.rows[name] for name in self.active]
@@ -256,10 +279,17 @@ class ArchiveWindow:
             if not terms:
                 message = ("Tick models in the catalogue to see them here." if self.section == "Selected"
                            else "Start a download or check space to see the queue here.")
+                if self.section == "My models":
+                    message = ("Click Load my models to see repositories you own on Hugging Face, including "
+                               "private models. Use your saved login or enter a read token under Hugging Face access.")
+                    if self.account_author:
+                        message = f"No downloadable models found for {self.account_author}. Check your token permissions."
+                    if self.loading_account:
+                        message = "Checking your Hugging Face repositories and file sizes…"
             self.empty.configure(text=message)
             self.empty.pack(fill="x")
         self.matches.configure(text=f"{len(self.visible)} shown")
-        filtered = terms or self.section != "Catalogue"
+        filtered = terms or self.section != "Catalogue" or len(self.bundled) != len(self.rows)
         self.select_button.configure(text="Select shown" if filtered else "Select all")
         self.clear_button.configure(text="Clear shown" if filtered else "Clear")
         if reset_scroll:
@@ -292,7 +322,9 @@ class ArchiveWindow:
         self.selection_text.set(f"{len(selected)} of {len(self.rows)} selected")
         files = {(s["repo"], s.get("commit"), tuple(sorted(s.get("files", ())))): s.get("size_bytes", 0)
                  for row in selected for s in row.model["sources"]}
-        self.aggregate.configure(text=f"{size_text(sum(files.values()))} total")
+        private = sum(row.private for row in selected)
+        suffix = f"  ·  {private} private" if private else ""
+        self.aggregate.configure(text=f"{size_text(sum(files.values()))} total{suffix}")
         self.update_counts()
         if self.section == "Selected":
             self.render_list()
@@ -324,7 +356,7 @@ class ArchiveWindow:
 
 
     def show_details(self, row):
-        dialog = tk.Toplevel(self.root)
+        dialog = tk.Toplevel(row.frame)
         dialog.title(row.model["name"])
         box = ttk.Frame(dialog, padding=14)
         box.pack(fill="both", expand=True)
@@ -354,6 +386,8 @@ class ArchiveWindow:
             ttk.Label(box, text=scope).pack(anchor="w")
             if source.get("gated"):
                 ttk.Label(box, text="Publisher access required").pack(anchor="w")
+            if row.private:
+                ttk.Label(box, text="Private repository · saved files will be visible in the chosen folder.").pack(anchor="w")
         for url in row.model.get("links", []):
             link(box, url, url).pack(anchor="w", pady=(5, 0))
         ttk.Button(box, text="Close", command=dialog.destroy).pack(anchor="e", pady=(12, 0))
@@ -377,6 +411,14 @@ class ArchiveWindow:
         ttk.Label(box, text="Read token for this session").pack(anchor="w")
         ttk.Entry(box, textvariable=self.token, show="*", exportselection=False, width=62).pack(fill="x")
         ttk.Label(box, text="The token stays in memory until you exit the downloader.").pack(anchor="w", pady=(2, 8))
+        account = ttk.Frame(box)
+        account.pack(fill="x", pady=(0, 6))
+        self.account_load_button = ttk.Button(account, text="Load my models", command=self.load_account)
+        self.account_load_button.pack(side="left")
+        self.forget_button = ttk.Button(account, text="Clear session models", command=self.clear_account)
+        self.forget_button.pack(side="left", padx=5)
+        ttk.Label(box, text="Load repositories you own, including private ones, for this session. "
+                  "Downloads are saved to your chosen drives.", wraplength=550).pack(anchor="w")
         self.gate_items = ttk.Frame(box)
         self.gate_items.pack(fill="both", expand=True)
         buttons = ttk.Frame(box)
@@ -389,6 +431,8 @@ class ArchiveWindow:
     def refresh_access(self):
         if not self.gate_window or not self.gate_window.winfo_exists():
             return
+        self.account_load_button.configure(state="disabled" if self.process else "normal")
+        self.forget_button.configure(state="normal" if self.account_author and not self.process else "disabled")
         for child in self.gate_items.winfo_children():
             child.destroy()
         addresses_by_model = dict(self.gates)
@@ -423,7 +467,7 @@ class ArchiveWindow:
             ttk.Button(self.gate_items, text="Open selected model page", command=open_selected).grid(row=2, column=0, sticky="w")
         self.retry_button.configure(
             text="Retry queued" if self.pending_retry else "Retry after approval",
-            state="normal" if self.gates and not self.pending_retry else "disabled")
+            state="normal" if self.gates and not self.pending_retry and not self.loading_account else "disabled")
 
     def retry(self):
         names = list(self.gates)
@@ -436,6 +480,90 @@ class ArchiveWindow:
             self.refresh_access()
             self.notice.set("Retry queued. The current job will finish first.")
 
+    def launch_worker(self, arguments, *, pipe=False):
+        argv = [sys.executable, "--worker"] if getattr(sys, "frozen", False) else [sys.executable, "-u", str(self.worker)]
+        argv.extend([*arguments, "--catalog", str(self.catalog), "--json-events"])
+        env = os.environ.copy()
+        if self.token.get().strip():
+            env["HF_TOKEN"] = self.token.get().strip()
+        env["PYTHONIOENCODING"] = "utf-8"
+        try:
+            self.process = subprocess.Popen(
+                argv, stdin=subprocess.PIPE if pipe else subprocess.DEVNULL, stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", env=env,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except OSError as exc:
+            messagebox.showerror("Cannot start downloader", str(exc), parent=self.root)
+            return False
+        self.child_token = env.get("HF_TOKEN", "")
+        self.cancelled = False
+        return True
+
+    def load_account(self):
+        if self.process is not None or not self.launch_worker(["list", "--account"]):
+            return
+        self.loading_account = True
+        self.account_result = None
+        self.account_error = ""
+        if self.gate_window and self.gate_window.winfo_exists():
+            self.gate_window.destroy()
+        self.switch("My models")
+        self.busy(True)
+        self.notice.set("Checking your Hugging Face account and model file sizes…")
+        threading.Thread(target=self.read_events, args=(self.process,), daemon=True).start()
+
+    def replace_account(self, result):
+        added = {model["name"]: model for model in result["models"]}
+        for row in self.visible:
+            row.frame.pack_forget()
+        self.visible.clear()
+        # A refresh can change the revision behind a name. Only carry over
+        # selections and verification state for identical, still-visible entries.
+        for name in self.rows.keys() - self.bundled:
+            if self.rows[name].model != added.get(name):
+                self.rows.pop(name).destroy()
+                self.issues.pop(name, None)
+                self.gates.pop(name, None)
+        self.active = [name for name in self.active if name in self.rows]
+        for name, model in added.items():
+            if name not in self.rows:
+                self.rows[name] = ModelRow(self.table, model, self.show_details, self.refresh_selection)
+        self.account_names = set(result["matched"]) | added.keys()
+        private_matches = set(result.get("private_matches", ()))
+        for name in self.bundled:
+            self.rows[name].set_private(name in private_matches)
+        self.account_author = result["author"]
+        self.account_button.configure(text="Refresh" if self.account_author else "Load my models")
+        self.switch("My models" if self.account_author else "Catalogue")
+        self.refresh_selection()
+
+    def clear_account(self):
+        if self.process is not None:
+            return
+        self.replace_account({"author": "", "matched": [], "models": []})
+        self.summary = self.account_error = ""
+        self.token.set("")
+        self.notice.set("Cleared session models and the entered token. Saved downloads and CLI login are unchanged.")
+
+    def finish_account(self, code):
+        self.loading_account = False
+        result, self.account_result = self.account_result, None
+        if self.cancelled:
+            self.notice.set("Stopped checking your Hugging Face account.")
+        elif code or result is None:
+            self.notice.set(self.account_error or "Could not load account models. Check your connection and read token.")
+            self.show_access()
+        else:
+            self.replace_account(result)
+            private = sum(self.rows[name].private for name in self.account_names)
+            summary = f"{self.account_author}  ·  {len(self.account_names)} models  ·  {private} private"
+            if result["skipped"]:
+                summary += f"  ·  {result['skipped']} skipped. Check access and refresh."
+            self.notice.set(summary)
+        self.busy(False)
+        self.render_list()
+        self.refresh_access()
+
     def start(self, action, names=None):
         if self.process is not None:
             return
@@ -447,34 +575,27 @@ class ArchiveWindow:
             return
         if not self.storage.destinations() and not self.storage.choose_folder():
             return
-        argv = [sys.executable, "--worker"] if getattr(sys, "frozen", False) else [sys.executable, "-u", str(self.worker)]
-        argv.extend([action, "--catalog", str(self.catalog), "--json-events", "--jobs", str(self.jobs.get())])
+        argv = [action, "--jobs", str(self.jobs.get())]
         for folder in self.storage.destinations():
             argv.extend(["--destination", str(folder)])
         if action == "download":
             argv.append("--interactive-control")
-        if len(selected) == len(self.rows):
+        extra = [self.rows[name].model for name in selected if name not in self.bundled]
+        payload = None
+        if extra:
+            # Keep account-only names out of files and command-line arguments.
+            argv.append("--session")
+            payload = json.dumps({"models": extra, "selected": selected}, ensure_ascii=True)
+        elif set(selected) == self.bundled:
             argv.append("--all")
         else:
             for name in selected:
                 argv.extend(["--model", name])
-        env = os.environ.copy()
-        if self.token.get().strip():
-            env["HF_TOKEN"] = self.token.get().strip()
-        env["PYTHONIOENCODING"] = "utf-8"
-        try:
-            stdin = subprocess.PIPE if action == "download" else subprocess.DEVNULL
-            process = subprocess.Popen(argv, stdin=stdin, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                       text=True, encoding="utf-8", errors="replace", env=env,
-                                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        except OSError as exc:
-            messagebox.showerror("Cannot start downloader", str(exc), parent=self.root)
+        if not self.launch_worker(argv, pipe=action == "download" or bool(extra)):
             return
-        self.process, self.active, self.action = process, list(selected), action
-        self.cancelled = False
+        self.active, self.action = list(selected), action
         self.control_state = "running"
         self.paused_rows.clear()
-        self.child_token = env.get("HF_TOKEN", "")
         self.summary = ""
         if names is None:
             self.issues.clear()
@@ -492,7 +613,9 @@ class ArchiveWindow:
         self.busy(True)
         self.refresh_access()
         self.notice.set(f"Checking {len(selected)} selected models across your archive folders…")
-        threading.Thread(target=self.read_events, args=(process,), daemon=True).start()
+        if payload:
+            self.pause_button.configure(state="disabled")
+        threading.Thread(target=self.read_events, args=(self.process, payload), daemon=True).start()
 
     def busy(self, running):
         self.storage.set_locked(running)
@@ -500,7 +623,7 @@ class ArchiveWindow:
         if running:
             for button in self.actions:
                 button.pack_forget()
-            if self.action == "download":
+            if self.action == "download" and not self.loading_account:
                 self.pause_button.pack(side="right", padx=(7, 0))
             self.stop.pack(side="right")
         else:
@@ -508,7 +631,7 @@ class ArchiveWindow:
             self.pause_button.pack_forget()
             for button in self.actions:
                 button.pack(side="right", padx=(7, 0))
-        for widget in [*self.actions, self.select_button, self.clear_button,
+        for widget in [*self.actions, self.select_button, self.clear_button, self.account_button,
                        *(row.selector for row in self.rows.values())]:
             widget.configure(state="disabled" if running else "normal")
         self.stop.configure(state="normal" if running else "disabled")
@@ -565,7 +688,14 @@ class ArchiveWindow:
             self.pause_button.configure(text="Pause", state="normal")
             self.notice.set("Resumed the selected downloads.")
 
-    def read_events(self, process):
+    def read_events(self, process, payload=None):
+        if payload:
+            try:
+                process.stdin.write(payload + "\n")
+                process.stdin.flush()
+                self.events.put({"type": "session_sent"})
+            except (OSError, ValueError):
+                self.events.put({"type": "error", "message": "Could not send the session selection."})
         with process.stdout:
             for line in process.stdout:
                 try:
@@ -602,6 +732,19 @@ class ArchiveWindow:
             return
         if kind == "exit":
             self.finish(event["code"])
+            return
+        if kind == "session_sent":
+            if self.action == "download" and not self.cancelled:
+                self.pause_button.configure(state="normal")
+            return
+        if self.loading_account:
+            if kind == "account":
+                self.account_result = event
+            elif kind == "error":
+                self.account_error = str(event.get("message", ""))
+                for token in (self.child_token, self.token.get().strip()):
+                    if token:
+                        self.account_error = self.account_error.replace(token, "[hidden]")
             return
         if kind == "control":
             self.worker_control(event.get("state"))
@@ -694,6 +837,9 @@ class ArchiveWindow:
         self.control_state = "running"
         self.paused_rows.clear()
         self.child_token = ""
+        if self.loading_account:
+            self.finish_account(code)
+            return
         self.busy(False)
         stop_label = "Stopped" if self.cancelled else "Incomplete"
         for name in self.active:

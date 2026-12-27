@@ -166,6 +166,10 @@ class SectionButton(tk.Frame):
             for x in (2, 10):
                 for y in (2, 10):
                     self.icon.create_rectangle(x, y, x+5, y+5, outline=NAV_MUTED, width=1.5)
+        elif text == "My models":
+            self.icon.create_oval(6, 1, 12, 7, outline=NAV_MUTED, width=1.5)
+            self.icon.create_line(2, 16, 2, 13, 5, 10, 13, 10, 16, 13, 16, 16, 2, 16,
+                                  fill=NAV_MUTED, width=1.5)
         elif text == "Selected":
             self.icon.create_rectangle(2, 2, 16, 16, outline=NAV_MUTED, width=1.5)
             self.icon.create_line(5, 9, 8, 12, 13, 6, fill=NAV_MUTED, width=1.5)

@@ -27,6 +27,7 @@ class ModelRow:
     def __init__(self, parent, model, show_sources, changed):
         self.model = model
         sources = model["sources"]
+        self.private = any(s.get("private") for s in sources)
         self.gated = any(s.get("gated") for s in sources)
         self.bytes = sum(s.get("size_bytes", 0) for s in sources)
         self.search_text = " ".join([model["name"], *(s["repo"] for s in sources)]).casefold()
@@ -47,7 +48,8 @@ class ModelRow:
         self.title = tk.Label(names, width=1, anchor="w", font="ArchiveStrong", fg=INK)
         self.title.pack(fill="x")
         self.title.bind("<Configure>", self.resize)
-        self.publisher = tk.Label(names, text=sources[0]["repo"].split("/")[0], font="ArchiveSmall",
+        publisher = sources[0]["repo"].split("/")[0] + ("  ·  Private" if self.private else "")
+        self.publisher = tk.Label(names, text=publisher, font="ArchiveSmall",
                                   anchor="w", fg=MUTED, width=1)
         self.publisher.pack(fill="x")
         bind_click(names, self.selector.invoke)
@@ -87,8 +89,26 @@ class ModelRow:
         self.update_status()
         self.paint()
 
+    def destroy(self):
+        # Tk retains traced variables (and their entire model) after a widget
+        # is removed unless the callbacks are explicitly unregistered.
+        for variable in (self.checked, self.state):
+            for modes, callback in variable.trace_info():
+                variable.trace_remove(modes, callback)
+        self.frame.destroy()
+
+    def set_private(self, private):
+        if self.private != private:
+            self.private = private
+            publisher = self.model["sources"][0]["repo"].split("/")[0]
+            self.publisher.configure(text=publisher + ("  ·  Private" if private else ""))
+            if self.state.get() in {"Private", "Gated", "Ready"}:
+                self.state.set(self.initial_state)
+
     @property
     def initial_state(self):
+        if self.private:
+            return "Private"
         return "Gated" if self.gated else "Ready"
 
     def resize(self, event):

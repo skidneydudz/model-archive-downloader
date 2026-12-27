@@ -61,6 +61,95 @@ class GuiTest(unittest.TestCase):
         self.gui.clear_button.invoke()
         self.assertEqual(self.gui.visible, [])
 
+    def test_account_tab_separates_private_choices_and_uses_pipe_for_mixed_queue(self):
+        self.worker.write_text(
+            "import json, os, sys\n"
+            "def send(**event): print(json.dumps(event), flush=True)\n"
+            "assert 'owner/private-model' not in str(sys.argv)\n"
+            "assert 'example-login' not in str(sys.argv)\n"
+            "assert os.environ['HF_TOKEN']=='example-login'\n"
+            "if '--account' in sys.argv:\n"
+            " private=dict(name='owner/private-model',sources=[dict(repo='owner/private-model',"
+            "private=True,commit='a'*40,size_bytes=100)])\n"
+            " send(type='account',author='owner',models=[private],matched=['First'],skipped=0)\n"
+            "else:\n"
+            " assert '--session' in sys.argv and '--all' not in sys.argv\n"
+            " payload=input()\n"
+            " assert 'example-login' not in payload\n"
+            " data=json.loads(payload)\n"
+            " assert data['selected']==['First','owner/private-model']\n"
+            " assert [m['name'] for m in data['models']]==['owner/private-model']\n"
+            " send(type='progress',model='First',total=10,downloaded=5)\n"
+            " assert input()=='pause'\n"
+            " send(type='control',state='paused')\n"
+            " assert input()=='resume'\n"
+            " for name in data['selected']: send(type='complete',model=name)\n", encoding="utf-8")
+        original = self.catalog.read_bytes()
+        self.gui.token.set("example-login")
+        self.gui.switch("My models")
+        self.gui.account_button.invoke()
+        self.wait_for_child()
+        self.assertEqual(self.gui.account_names, {"First", "owner/private-model"})
+        private = self.gui.rows["owner/private-model"]
+        self.assertEqual(private.state.get(), "Private")
+        self.gui.switch("Catalogue")
+        self.assertEqual(self.gui.clear_button["text"], "Clear shown")
+        self.gui.select_all(True)
+        self.assertFalse(private.checked.get())
+        self.gui.select_all(False)
+        self.gui.switch("My models")
+        self.gui.select_all(True)
+        self.gui.switch("Selected")
+        self.assertEqual(len(self.gui.visible), 2)
+        self.assertIn("1 private", self.gui.aggregate["text"])
+        self.gui.start("download")
+        worker = self.gui.process
+        self.addCleanup(lambda: worker.kill() if worker.poll() is None else None)
+        self.wait_until(lambda: self.gui.rows["First"].state.get() == "Downloading")
+        self.gui.pause_button.invoke()
+        self.wait_until(lambda: self.gui.control_state == "paused")
+        self.gui.pause_button.invoke()
+        self.wait_for_child()
+        self.assertEqual(private.state.get(), "Verified")
+        self.gui.show_details(private)
+        dialog = next(w for w in private.frame.winfo_children() if isinstance(w, tk.Toplevel))
+        self.gui.show_access()
+        self.gui.forget_button.invoke()
+        self.assertFalse(dialog.winfo_exists())
+        self.assertEqual(private.checked.trace_info(), [])
+        self.assertEqual(private.state.trace_info(), [])
+        self.assertEqual(self.gui.token.get(), "")
+        self.assertEqual(set(self.gui.rows), {"First", "Second"})
+        self.assertEqual(self.gui.active, ["First"])
+        self.assertEqual(self.gui.account_names, set())
+        self.assertEqual(self.catalog.read_bytes(), original)
+
+    def test_account_access_failure_offers_login_without_disclosing_token(self):
+        self.worker.write_text(
+            "import json,os,sys\n"
+            "print(json.dumps(dict(type='error',message='Check token '+os.environ['HF_TOKEN'])))\n"
+            "sys.exit(1)\n", encoding="utf-8")
+        self.gui.token.set("fake-secret")
+        self.gui.load_account()
+        self.wait_for_child()
+        self.assertIn("Check token", self.gui.notice.get())
+        self.assertNotIn("fake-secret", self.gui.notice.get())
+        self.assertTrue(self.gui.gate_window.winfo_exists())
+        self.assertTrue(self.gui.account_load_button.instate(["!disabled"]))
+        self.assertEqual(self.gui.account_names, set())
+
+    def test_account_refresh_drops_replaced_revisions_and_keeps_identical_ones(self):
+        def result(commit):
+            return {"author": "owner", "matched": [], "models": [
+                {"name": "owner/example", "sources": [{"repo": "owner/example", "private": True,
+                                                        "commit": commit}]}]}
+        self.gui.replace_account(result("1" * 40))
+        self.gui.select_all(True)
+        self.gui.replace_account(result("1" * 40))
+        self.assertTrue(self.gui.rows["owner/example"].checked.get())
+        self.gui.replace_account(result("2" * 40))
+        self.assertFalse(self.gui.rows["owner/example"].checked.get())
+
     def test_junction_shows_resolved_drive_plan_only_on_checked_folder(self):
         storage = self.gui.storage
         alias = self.folder / "junction"

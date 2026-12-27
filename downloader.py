@@ -57,7 +57,10 @@ class Model:
 
 def read_catalog(path):
     with Path(path).open(encoding="utf-8-sig") as stream:
-        data = json.load(stream)
+        return parse_catalog(json.load(stream))
+
+
+def parse_catalog(data):
     if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("models"), list):
         raise ValueError("Expected a version 1 catalogue with a models list.")
     models = {}
@@ -500,12 +503,43 @@ def report_placement(action, emit, models, snapshots, targets, remaining, volume
              free=free, fits=not problems, partial=failed)
 
 
+def read_session(fd, catalog):
+    # Read just the first line. PauseControl needs the rest of this pipe, even
+    # when the first pause was sent before the worker finished starting up.
+    with os.fdopen(os.dup(fd), "rb", buffering=0) as pipe:
+        request = json.loads(pipe.readline())
+    if not isinstance(request, dict):
+        raise ValueError("Invalid session selection.")
+    names = request.get("selected")
+    if not isinstance(names, list) or not names or not all(isinstance(n, str) for n in names):
+        raise ValueError("Select at least one session model.")
+    extra = parse_catalog({"version": 1, "models": request.get("models")})
+    if catalog.keys() & extra.keys():
+        raise ValueError("A session model conflicts with a built-in model.")
+    catalog.update(extra)
+    return names
+
+
 def run(args, emit):
+    if args.account:
+        from account_models import discover
+        with Path(args.catalog).open(encoding="utf-8-sig") as stream:
+            result = discover(json.load(stream)["models"])
+        if args.json_events:
+            emit("account", "", "Account models loaded.", **result)
+        else:
+            for name in result["matched"]:
+                emit("status", name, "Private · in catalogue" if name in result["private_matches"] else "In catalogue")
+            for model in result["models"]:
+                emit("status", model["name"], "Private" if model["sources"][0]["private"] else "Public")
+            emit("summary", "", f"{result['skipped']} skipped.")
+        return 0
+    catalog = read_catalog(args.catalog)
+    if args.session:
+        args.model = read_session(sys.stdin.fileno(), catalog)
     control = PauseControl(emit)
     if args.interactive_control:
         control.listen(sys.stdin.fileno())
-    with control.activity():
-        catalog = read_catalog(args.catalog)
     if args.model:
         missing = [name for name in args.model if name.casefold() not in catalog]
         if missing:
@@ -562,10 +596,14 @@ def main(argv=None):
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--model", action="append", help="Catalogue name; repeat to select several models")
     choice.add_argument("--all", action="store_true", help="Select every model")
+    choice.add_argument("--account", action="store_true", help="List models owned by your signed-in account")
+    choice.add_argument("--session", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.account and args.action != "list":
+        parser.error("--account requires list.")
     if args.interactive_control and args.action not in {"download", "verify"}:
         parser.error("--interactive-control requires download or verify.")
-    if args.action != "list" and (not args.destination or not (args.model or args.all)):
+    if args.action != "list" and (not args.destination or not (args.model or args.all or args.session)):
         parser.error("Provide --destination and either --model NAME or --all.")
     emit = Events(args.json_events)
     try:
